@@ -20,7 +20,7 @@ WY.performances = [
   { date:"2026-11-07", title:"가을에는 재즈 — 자이브 정기공연", en:"SNU JIVE Regular Concert “Jazz in Autumn”", sub:"JIVE Big Band 3기 · Dir. 윤완", venue:"종로 팡타개라지", venueEn:"Panta Garage, Jongno", cat:"jazz", role:"Director · JIVE Big Band", img:"IMG_3840", alt:["IMG_3841"], cv:1 },
   { date:"2026-10-25", title:"코랄 TGY 15주년 기념 음악회 — 하이든 〈천지창조〉", en:"Chorale TGY 15th Anniversary — Haydn “The Creation”", sub:"J. Haydn — Die Schöpfung · Chorale TGY & TGY Symphony Orchestra · Cond. 양태갑", venue:"부천아트센터 콘서트홀", venueEn:"Bucheon Arts Center Concert Hall", cat:"ensemble", role:"Timpani", img:"tgy-15th-2026", cv:1 },
   { date:"2026-09-12", title:"월드필하모닉오케스트라 〈양양 바다 오케스트라 이야기〉", en:"World Philharmonic Orchestra — “Yangyang Sea Orchestra Story”", sub:"Outdoor concert", venue:"쏘타스위트 양양 그랑베이 광장", venueEn:"Sotta Suite Yangyang", cat:"orchestra", role:"", cv:1 },
-  { date:"2026-07-06", title:"STUDIO2021 작곡 연주회 — Zigzag for Speaking Percussionist", en:"STUDIO2021 Composition Concert — “Zigzag for Speaking Percussionist”", sub:"타악기 솔로 · Percussion solo", venue:"서울대학교 콘서트홀", venueEn:"SNU Concert Hall", cat:"contemporary", role:"Percussion solo", cv:1 },
+  { date:"2026-07-06", title:"STUDIO2021 작곡 연주회 — Zigzag for Speaking Percussionist", en:"STUDIO2021 Composition Concert — “Zigzag for Speaking Percussionist”", sub:"홍상현 (SangHyun Hong) 작곡 · 타악기 솔로", venue:"서울대학교 콘서트홀", venueEn:"SNU Concert Hall", cat:"contemporary", role:"Percussion solo", cv:1 },
   { date:"2026-06-07", title:"Leonard Bernstein “MASS” — 렉처 리사이틀", en:"L. Bernstein “MASS” — Lecture Recital (conductor Kim Sungjin, DMA research)", sub:"김성진 지휘자 박사과정 연구발표회 · Terroir Youth Choir & Singsingchoir", venue:"종로교회", venueEn:"Jongno Presbyterian Church", cat:"ensemble", role:"", img:"IMG_3839", cv:1 },
   { date:"2026-05-14", title:"서울대학교 작곡과 졸업연주회", en:"SNU Composition Department Graduation Concert", sub:"타악기 객원 · Guest percussion", venue:"서울대학교 콘서트홀", venueEn:"SNU Concert Hall", cat:"contemporary", role:"Guest percussion", cv:1 },
   { date:"2026-02-28", title:"인천 국제합창대회 — 떼루와합창단 연주", en:"Korea International Choir Competition — with Terroir Choir", sub:"Korea International Choir Competition 2026", venue:"인천대학교 대강당", venueEn:"Incheon National University", cat:"ensemble", role:"with Terroir Choir", img:"IMG_3889", cv:1 },
@@ -111,7 +111,7 @@ WY.performances = [
   { date:"2022-11-15", title:"2022 삶과 나눔 콘서트", en:"“Life & Sharing” Charity Concert 2022", sub:"HK와 함께하는 행복나무플러스 · 보호종료아동 장학기금 마련 자선연주회", venue:"롯데콘서트홀", venueEn:"Lotte Concert Hall", cat:"orchestra", role:"", img:"IMG_3915", cv:1 },
   { date:"2022-11-06", title:"한국교사오케스트라 제8회 정기연주회", en:"Korea Teachers Orchestra — 8th Regular Concert", sub:"", venue:"성남아트센터 콘서트홀", venueEn:"Seongnam Arts Center", cat:"orchestra", role:"", cv:1 },
   { date:"2022-11-02", title:"코랄 TGY & TGY 심포니 오케스트라 10주년 기념 연주회", sub:"M.-A. Charpentier — Te Deum", venue:"영산아트홀", cat:"ensemble", role:"", img:"IMG_3906" },
-  { date:"2022-10-14", title:"부천필하모닉오케스트라 〈세계의 음악여행 — 미국과 영국〉", en:"Bucheon Philharmonic — “Musical Journey: USA & UK”", sub:"", venue:"부천시민회관 대공연장", venueEn:"Bucheon Citizens’ Hall", cat:"orchestra", role:"Guest percussion", cv:1 },
+  { date:"2022-10-14", title:"부천필하모닉오케스트라 〈세계의 음악여행 — 미국과 영국〉", en:"Bucheon Philharmonic — “Musical Journey: USA & UK”", sub:"해설음악회 V · 지휘 윤한결 · 해설 유정우 — Mendelssohn · Elgar · Ives · Gershwin", venue:"부천시민회관 대공연장", venueEn:"Bucheon Citizens’ Hall", cat:"orchestra", role:"Guest percussion", img:"bucheon-phil-2022-10", cv:1 },
   { date:"2022-09-13", title:"서울대학교 음악대학 가을콘서트", sub:"스승과 제자가 함께 전하는 화합의 메세지", venue:"예술의전당 콘서트홀", cat:"orchestra", role:"", img:"IMG_3846", school:1 },
   { date:"2022-08-25", title:"서울윈드오케스트라 게임음악 콘서트", en:"Seoul Wind Orchestra — Game Music Concert", sub:"", venue:"청양문화예술회관 대공연장", venueEn:"Cheongyang Arts Center", cat:"orchestra", role:"", img:"IMG_3917", cv:1 },
   { date:"2022-08-13", title:"SNU JIVE 홈커밍 공연", en:"SNU JIVE Homecoming Concert", sub:"", venue:"논현동 그루브", venueEn:"Groove, Nonhyeon", cat:"jazz", role:"", img:"IMG_3885", cv:1 },
@@ -153,7 +153,7 @@ WY.compositions = [
 
 /* ---------- Performed repertoire: own media ---------- */
 WY.recordings = [
-  { id:"zigzag", type:"video", title:"Zigzag for Speaking Percussionist", by:{ko:"작곡가 정보 업데이트 예정", en:"Composer TBA"},
+  { id:"zigzag", type:"video", title:"Zigzag for Speaking Percussionist", by:{ko:"홍상현 (SangHyun Hong)", en:"SangHyun Hong"},
     note:{ko:"타악기 솔로 · STUDIO2021 작곡 연주회 · 서울대학교 콘서트홀 · 2026.07.06", en:"Percussion solo · STUDIO2021 Composition Concert · SNU Concert Hall · 6 Jul 2026"},
     src:"assets/video/zigzag.mp4", poster:"assets/video/zigzag-poster.webp", dur:497 },
   { id:"etude", type:"audio", title:"Etude in e minor", by:{ko:"Pius Cheung", en:"Pius Cheung"},
