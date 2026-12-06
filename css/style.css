@@ -55,6 +55,14 @@ html[data-lang="en"] .ko{display:none!important}
 
 /* ---------- nav ---------- */
 .nav{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px var(--pad);mix-blend-mode:difference;color:#fff}
+.nav{transition:background-color .45s var(--ease),color .45s var(--ease),padding .45s var(--ease),box-shadow .45s}
+.nav.is-solid{mix-blend-mode:normal;background:rgba(13,13,12,.8);-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25);padding-top:10px;padding-bottom:10px;box-shadow:0 1px 0 rgba(255,255,255,.07)}
+.nav.is-solid.on-paper{background:rgba(236,231,221,.86);color:var(--ink);box-shadow:0 1px 0 rgba(13,13,12,.09)}
+.nav.on-paper .lang,.nav.on-paper .snd{border-color:rgba(13,13,12,.28)}
+.nav.on-paper .snd[aria-pressed="true"]{background:var(--ink);color:#fff}
+.nav.open,.nav.is-solid.open,.nav.is-solid.on-paper.open{-webkit-backdrop-filter:none;backdrop-filter:none;background:transparent;color:#fff;box-shadow:none}
+.nav.open .lang,.nav.open .snd,.nav.on-paper.open .lang,.nav.on-paper.open .snd{border-color:rgba(255,255,255,.35)}
+@media (prefers-reduced-motion:reduce){.nav{transition:none}}
 .nav__mark{display:flex;align-items:center;gap:10px;font:400 20px/1 var(--serif)}
 .nav__mark svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.2}
 .nav__mark svg path{stroke-dasharray:60;stroke-dashoffset:0;transition:stroke-dashoffset 1s var(--ease)}

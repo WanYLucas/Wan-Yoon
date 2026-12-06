@@ -46,6 +46,12 @@
   }
   $$("[data-jump]").forEach(a=>a.addEventListener("click",e=>{ e.preventDefault(); jump(a.getAttribute("href"), e.clientX||innerWidth/2, e.clientY||innerHeight/2); }));
   const links=$$(".nav__links a");
+  /* nav: frosted bar after the hero, light/dark to match the section underneath */
+  { const navEl=$("#nav"); let tick=false;
+    const upd=()=>{ tick=false; const solid=scrollY>innerHeight*.75; navEl.classList.toggle("is-solid",solid);
+      let paper=false; if(solid){ const y=navEl.offsetHeight+2; const el=document.elementFromPoint(innerWidth/2,y); paper=!!(el&&el.closest(".sec--paper")); }
+      navEl.classList.toggle("on-paper",paper); };
+    addEventListener("scroll",()=>{ if(!tick){ tick=true; requestAnimationFrame(upd); } },{passive:true}); addEventListener("resize",upd); upd(); }
   const secIO=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ links.forEach(a=>a.classList.toggle("cur",a.getAttribute("href")==="#"+en.target.id)); } }),{rootMargin:"-45% 0px -50% 0px"});
   $$("main > section[id]").forEach(s=>secIO.observe(s));
 
