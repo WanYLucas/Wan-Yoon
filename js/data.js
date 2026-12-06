@@ -201,13 +201,13 @@ WY.interests = [
 ];
 
 WY.awards = [
-  { year:"2019", ko:"Southern California Marimba (SCM) International Artist Competition, Scholastic Solo 부문 1위", en:"1st Prize, Scholastic Solo — Southern California Marimba International Artist Competition (USA)" },
+  { year:"", ko:"Southern California Marimba (SCM) International Artist Competition, Scholastic Solo 부문 1위", en:"1st Prize, Scholastic Solo — Southern California Marimba International Artist Competition (USA)" },
   { year:"", ko:"우현 콩쿠르 1위", en:"1st Prize, Woohyun Concours" },
   { year:"", ko:"계원예술고등학교 콩쿠르 1위", en:"1st Prize, Kaywon Arts High School Concours" },
   { year:"", ko:"삼육대학교 콩쿠르 2위", en:"2nd Prize, Sahmyook University Concours" },
   { year:"", ko:"서울대학교 관악콩쿠르 3위 (1·2위 없음)", en:"3rd Prize (no 1st or 2nd awarded), SNU Wind & Percussion Concours" },
   { year:"", ko:"서울대학교 성적 우수 장학생", en:"Academic Excellence Scholarship, Seoul National University" },
-  { year:"2024", ko:"경기도의회 표창 — 지역 예술활동 및 지역 문화발전 공로", en:"Commendation, Gyeonggi Provincial Council — for contributions to regional arts and culture" },
+  { year:"", ko:"경기도의회 표창 — 지역 예술활동 및 지역 문화발전 공로", en:"Commendation, Gyeonggi Provincial Council — for contributions to regional arts and culture" },
 ];
 
 /* CV-only blocks */

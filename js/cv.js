@@ -18,7 +18,7 @@
     `<li><span class="ko">서울, 대한민국</span><span class="en">Seoul, Korea</span></li>`
   ].join("");
 
-  $("#awards").innerHTML=WY.awards.map(a=>`<div class="it"><span class="y">${a.year||""}</span><div>${B(a.ko,a.en)}</div></div>`).join("");
+  $("#awards").innerHTML=`<ul class="dots">`+WY.awards.map(a=>`<li>${B(a.ko,a.en)}</li>`).join("")+`</ul>`;
   $("#hl").innerHTML=WY.cv.highlights.map(h=>`<li>${B(h.ko,h.en)}</li>`).join("");
 
   $("#works").innerHTML=WY.compositions.map(w=>`<div class="it"><span class="y">${esc(w.year)}</span><div><b><i>${esc(w.title)}</i></b> — ${esc(w.sub)}<small>${B(w.inst.ko,w.inst.en)} · ${B(w.note.ko,w.note.en)}</small></div></div>`).join("")
