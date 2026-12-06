@@ -18,15 +18,15 @@
     `<li><span class="ko">서울, 대한민국</span><span class="en">Seoul, Korea</span></li>`
   ].join("");
 
-  $("#awards").innerHTML=`<ul class="dots">`+WY.awards.map(a=>`<li>${B(a.ko,a.en)}</li>`).join("")+`</ul>`;
+  $("#awards").innerHTML=WY.awards.map(a=>`<div class="it"><span class="y">${a.year||"—"}</span><div>${B(a.ko,a.en)}</div></div>`).join("");
   $("#hl").innerHTML=WY.cv.highlights.map(h=>`<li>${B(h.ko,h.en)}</li>`).join("");
 
   $("#works").innerHTML=WY.compositions.map(w=>`<div class="it"><span class="y">${esc(w.year)}</span><div><b><i>${esc(w.title)}</i></b> — ${esc(w.sub)}<small>${B(w.inst.ko,w.inst.en)} · ${B(w.note.ko,w.note.en)}</small></div></div>`).join("")
-    + `<p class="note">${B("추가 작품 업데이트 예정","Further works to be added")}</p>`;
+;
 
-  const recs=[...WY.recordings.map(r=>({t:r.title,by:r.by.en==="Composer TBA"?B("작곡가 정보 업데이트 예정","composer TBA"):esc(r.by.en),n:B(r.note.ko,r.note.en),m:r.type==="video"?"Video":"Audio"})),
-              ...WY.youtube.map(v=>({t:v.title,by:esc(v.by),n:esc(v.note)+" · "+v.year,m:"YouTube"}))];
-  $("#recs").innerHTML=`<ul class="cols">`+recs.map(r=>`<li><i>${esc(r.t)}</i> — ${r.by} <small>${r.n} · ${r.m}</small></li>`).join("")+`</ul>`;
+  const recs=[...WY.recordings.map(r=>({t:r.title,by:r.by.en==="Composer TBA"?"":esc(r.by.en),n:B(r.note.ko,r.note.en),m:r.type==="video"?"Video":"Audio"})),
+              ...WY.youtube.map(v=>({t:v.title,by:esc(v.by),n:esc(v.note)+(v.note.includes(v.year)?"":" · "+v.year),m:"YouTube"}))];
+  $("#recs").innerHTML=`<ul class="cols">`+recs.map(r=>`<li><i>${esc(r.t)}</i>${r.by?" — "+r.by:""} <small>${r.n} · ${r.m}</small></li>`).join("")+`</ul>`;
 
   // performances by year
   const today=new Date(); today.setHours(0,0,0,0);

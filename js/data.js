@@ -18,7 +18,7 @@ WY.performances = [
   { date:"2026-11-29", title:"Orchestra Ferne 창단연주회 (제1회 정기연주회)", en:"Orchestra Ferne — Inaugural Concert", sub:"From Baroque to Classicism — C.P.E. Bach · Mozart · Beethoven", venue:"부천시민회관 대공연장", venueEn:"Bucheon Citizens’ Hall", cat:"orchestra", role:"", img:"IMG_3837", cv:1 },
   { date:"2026-11-22", title:"SNU JIVE 30th Anniversary Concert", en:"SNU JIVE 30th Anniversary Concert", sub:"Seoul National University Jazz Club", venue:"All That Jazz", venueEn:"All That Jazz, Seoul", cat:"jazz", role:"Conductor · JIVE Big Band", img:"IMG_3668", cv:1 },
   { date:"2026-11-07", title:"가을에는 재즈 — 자이브 정기공연", en:"SNU JIVE Regular Concert “Jazz in Autumn”", sub:"JIVE Big Band 3기 · Dir. 윤완", venue:"종로 팡타개라지", venueEn:"Panta Garage, Jongno", cat:"jazz", role:"Director · JIVE Big Band", img:"IMG_3840", alt:["IMG_3841"], cv:1 },
-  { date:"2026-10-25", title:"코랄 TGY 15주년 기념 음악회 — 하이든 〈천지창조〉", en:"Chorale TGY 15th Anniversary — Haydn “The Creation”", sub:"J. Haydn — Die Schöpfung", venue:"부천아트센터 콘서트홀", venueEn:"Bucheon Arts Center Concert Hall", cat:"ensemble", role:"", cv:1 },
+  { date:"2026-10-25", title:"코랄 TGY 15주년 기념 음악회 — 하이든 〈천지창조〉", en:"Chorale TGY 15th Anniversary — Haydn “The Creation”", sub:"J. Haydn — Die Schöpfung · Chorale TGY & TGY Symphony Orchestra · Cond. 양태갑", venue:"부천아트센터 콘서트홀", venueEn:"Bucheon Arts Center Concert Hall", cat:"ensemble", role:"Timpani", img:"tgy-15th-2026", cv:1 },
   { date:"2026-09-12", title:"월드필하모닉오케스트라 〈양양 바다 오케스트라 이야기〉", en:"World Philharmonic Orchestra — “Yangyang Sea Orchestra Story”", sub:"Outdoor concert", venue:"쏘타스위트 양양 그랑베이 광장", venueEn:"Sotta Suite Yangyang", cat:"orchestra", role:"", cv:1 },
   { date:"2026-07-06", title:"STUDIO2021 작곡 연주회 — Zigzag for Speaking Percussionist", en:"STUDIO2021 Composition Concert — “Zigzag for Speaking Percussionist”", sub:"타악기 솔로 · Percussion solo", venue:"서울대학교 콘서트홀", venueEn:"SNU Concert Hall", cat:"contemporary", role:"Percussion solo", cv:1 },
   { date:"2026-06-07", title:"Leonard Bernstein “MASS” — 렉처 리사이틀", en:"L. Bernstein “MASS” — Lecture Recital (conductor Kim Sungjin, DMA research)", sub:"김성진 지휘자 박사과정 연구발표회 · Terroir Youth Choir & Singsingchoir", venue:"종로교회", venueEn:"Jongno Presbyterian Church", cat:"ensemble", role:"", img:"IMG_3839", cv:1 },
@@ -242,9 +242,9 @@ WY.cv = {
     { ko:"Avid Pro Tools Specialist 공인 자격", en:"Avid Pro Tools Specialist (certified)" },
     { ko:"예술인 활동증명 (한국예술인복지재단)", en:"Certified professional artist, Korean Artists Welfare Foundation" },
   ],
-  coursework:{ ko:"음악 프로덕션 & 엔지니어링, 음악 프로덕션, 멀티미디어 음악, 음향학, 전자음악, Max/MSP · 레코드팩토리 사운드디자이너 코스(180시간) 수료 · Dolby Atmos 이론 공부",
-               en:"Music Production & Engineering, Music Production, Multimedia Music, Acoustics, Electronic Music, Max/MSP · Sound Designer Course (180 hrs), Record Factory · study of Dolby Atmos theory" },
-  skills:"Pro Tools · Ableton Live · Max/MSP · TouchDesigner · MediaPipe · Dorico · Web Audio / JavaScript",
+  coursework:{ ko:"음악 프로덕션 & 엔지니어링, 음악 프로덕션, 멀티미디어 음악, 음향학, 전자음악, Max/MSP 관련 과목 이수 · Dolby Atmos 이론 공부",
+               en:"Music Production & Engineering, Music Production, Multimedia Music, Acoustics, Electronic Music, Max/MSP · study of Dolby Atmos theory" },
+  skills:"Pro Tools · Ableton Live · Max/MSP · TouchDesigner · Dorico · Dolby Atmos",
 };
 
 WY.gallery = [
