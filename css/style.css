@@ -170,10 +170,12 @@ html[data-lang="ko"] .about__big em{font-style:normal;font-weight:500}
 .awards{list-style:none;counter-reset:a}
 .awards li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid rgba(13,13,12,.1);font-size:15px;transition:padding .4s var(--ease)}
 .awards li:hover{padding-left:10px}
-.awards li span{font:400 12px var(--mono);color:var(--sig);padding-top:3px}
+.awards li > span{font:400 12px var(--mono);color:var(--sig);padding-top:3px}
 .cred{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:start;font-size:15px}
 .cred img{width:96px;border-radius:10px}
 .cred p+p{margin-top:8px;color:#4c4841;font-size:14px}
+.train-h{margin-top:34px}
+#training li{font-size:14px;line-height:1.55}
 .press{margin-top:30px;display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:center;cursor:zoom-in}
 .press img{width:96px;aspect-ratio:1;object-fit:cover;object-position:top;filter:grayscale(1);transition:filter .4s}
 .press:hover img{filter:none}

@@ -199,7 +199,7 @@
 
   /* ---------------- small visuals for research cards ---------------- */
   WY.cardVis = function(canvas, kind){
-    const c=canvas.getContext("2d"); let W,H,t=0,vis=false;
+    const c=canvas.getContext("2d"); let W,H,t=0,vis=false,fb=null,tmp=null;
     const size=()=>{ const r=canvas.getBoundingClientRect(),d=kind==="chladni"?.5:Math.min(2,devicePixelRatio||1); W=canvas.width=r.width*d; H=canvas.height=r.height*d; };
     size(); addEventListener("resize",size);
     let mx=.5,my=.5; canvas.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height;});
@@ -207,30 +207,24 @@
     const bone="rgba(238,233,224,", sig="#ff5a2a";
     function frame(){
       requestAnimationFrame(frame); if(!vis||document.hidden) return; t+= reduce?0:1/60;
-      c.clearRect(0,0,W,H); c.lineWidth=Math.max(1,W/600);
-      if (kind==="sono"){
-        // axes + function + playhead + sound wave below
-        c.strokeStyle=bone+".15)"; c.beginPath(); c.moveTo(0,H*.4); c.lineTo(W,H*.4); c.moveTo(W*.08,0); c.lineTo(W*.08,H); c.stroke();
-        const k=2+mx*6;
-        c.strokeStyle=bone+".9)"; c.beginPath();
-        for(let x=0;x<=W;x+=2){ const u=x/W*Math.PI*2; const y=Math.sin(u*k*.5)*Math.exp(-u*.15)+.3*Math.sin(u*k*1.5); c.lineTo(x,H*.4-y*H*.22); } c.stroke();
-        const ph=(t*.25%1)*W; c.strokeStyle=sig; c.beginPath(); c.moveTo(ph,0); c.lineTo(ph,H*.75); c.stroke();
-        c.strokeStyle=sig; c.globalAlpha=.8; c.beginPath();
-        for(let x=0;x<=W;x+=2){ const u=x/W; const env=Math.exp(-Math.abs(u-ph/W)*12); c.lineTo(x,H*.86+Math.sin(u*W*.12*k/3)*H*.08*env); } c.stroke(); c.globalAlpha=1;
-        c.fillStyle=bone+".5)"; c.font=`${H*.06}px JetBrains Mono, monospace`; c.fillText(`f(x) → ${(110*k).toFixed(0)} Hz`,W*.1,H*.12);
-      } else if (kind==="hand"){
-        const cx=W*.5, cy=H*.62, L=H*.42;
-        const th=-Math.PI/2+Math.sin(t*.8)*.6+(mx-.5)*1.2, ti=th-.35-Math.sin(t*1.3)*.35-(my-.5)*.8;
-        const p1=[cx+Math.cos(th)*L,cy+Math.sin(th)*L], p2=[cx+Math.cos(ti)*L*.75,cy+Math.sin(ti)*L*.75];
-        c.strokeStyle=bone+".85)"; c.lineWidth=W/300; c.beginPath(); c.moveTo(cx,cy); c.lineTo(...p1); c.moveTo(cx,cy); c.lineTo(...p2); c.stroke();
-        [p1,p2,[cx,cy]].forEach(p=>{c.fillStyle=bone+"1)";c.beginPath();c.arc(p[0],p[1],W/120,0,7);c.fill();});
-        const ang=Math.atan2(p1[1]-p2[1],p1[0]-p2[0]);
-        c.strokeStyle=sig; c.setLineDash([4,6]); c.beginPath(); c.moveTo(...p2); c.lineTo(...p1); c.stroke(); c.setLineDash([]);
-        c.beginPath(); c.arc(p2[0],p2[1],H*.12,0,ang,ang<0); c.stroke();
-        const val=(ang+Math.PI)/(2*Math.PI);
-        c.fillStyle=bone+".15)"; c.fillRect(W*.82,H*.15,W*.04,H*.7); c.fillStyle=sig; c.fillRect(W*.82,H*.15+H*.7*(1-val),W*.04,H*.7*val);
-        c.fillStyle=bone+".6)"; c.font=`${H*.055}px JetBrains Mono, monospace`;
-        c.fillText(`atan2(Δy,Δx) = ${ang.toFixed(2)} rad`,W*.05,H*.1); c.fillText("→ Live param",W*.72,H*.93);
+      if(kind!=="td") c.clearRect(0,0,W,H); c.lineWidth=Math.max(1,W/600);
+      if (kind==="td"){
+        // TOP feedback loop on its own layer: previous frame, scaled + rotated, under a live shape
+        if(!fb){ fb=document.createElement("canvas"); tmp=document.createElement("canvas"); }
+        if(fb.width!==(W|0)||fb.height!==(H|0)){ fb.width=tmp.width=W|0; fb.height=tmp.height=H|0; }
+        const f=fb.getContext("2d"), g=tmp.getContext("2d");
+        g.clearRect(0,0,W,H); g.drawImage(fb,0,0); f.clearRect(0,0,W,H);
+        if(!reduce){ f.save(); f.globalAlpha=.9; f.translate(W/2,H*.42); f.rotate(.012+(mx-.5)*.03); f.scale(1.018,1.018); f.translate(-W/2,-H*.42); f.drawImage(tmp,0,0); f.restore(); }
+        const cx=W/2, cy=H*.42, R=H*(.14+my*.1), n=3+Math.floor(mx*5);
+        f.strokeStyle=sig; f.lineWidth=Math.max(1.2,W/380); f.beginPath();
+        for(let i=0;i<=120;i++){ const u=i/120*Math.PI*2, r=R*(1+.25*Math.sin(u*n+t*1.6)); f.lineTo(cx+Math.cos(u+t*.3)*r, cy+Math.sin(u+t*.3)*r); } f.stroke();
+        c.clearRect(0,0,W,H); c.drawImage(fb,0,0);
+        const ops=["noise1","fdbk1","xform1","level1","out1"], y=H*.9, gap=W/ops.length;
+        c.font=`${Math.min(H*.05,gap*.12)}px JetBrains Mono, monospace`;
+        ops.forEach((o,i)=>{ const x=gap*i+gap*.12, w=gap*.76; c.fillStyle="#1b1a18"; c.fillRect(x,y-H*.05,w,H*.09); c.strokeStyle=bone+".45)"; c.lineWidth=1; c.strokeRect(x,y-H*.05,w,H*.09);
+          c.fillStyle=bone+".85)"; c.fillText(o,x+W*.008,y+H*.015);
+          if(i<ops.length-1){ c.strokeStyle=bone+".3)"; c.beginPath(); c.moveTo(x+w,y); c.lineTo(x+gap,y); c.stroke(); } });
+        const k=(t*.5%1)*(W-gap*.5); c.fillStyle=sig; c.beginPath(); c.arc(gap*.12+k,y-H*.065,W/260,0,7); c.fill();
       } else if (kind==="max"){
         const boxes=[[.12,.2,"adc~"],[.12,.5,"fft~"],[.45,.35,"pfft~ freeze"],[.45,.7,"*~ 0.5"],[.78,.55,"dac~"]];
         const links=[[0,1],[1,2],[2,3],[0,3],[3,4],[2,4]];

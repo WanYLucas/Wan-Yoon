@@ -39,6 +39,7 @@
     + `<p class="note">${B("이 외 오케스트라 및 오페라, 윈드앙상블, 현대음악, 작곡발표 등 다수 연주","Plus numerous orchestra, opera, wind ensemble, contemporary music and composition-premiere performances")}</p>`;
 
   $("#acts").innerHTML=WY.cv.activities.map(a=>`<div class="it"><span class="y">${a.year}</span><div>${B(a.ko,a.en)}</div></div>`).join("");
+  $("#train").innerHTML=WY.cv.training.map(a=>`<div class="it"><span class="y">${a.year||"—"}</span><div>${B(a.ko,a.en)}</div></div>`).join("");
   $("#interests").innerHTML=WY.interests.map(i=>B(i.ko,i.en)).join(" · ");
   $("#skills").innerHTML=
     WY.cv.credentials.map(c=>`<div class="it"><span class="y">✓</span><div>${B(c.ko,c.en)}</div></div>`).join("")+

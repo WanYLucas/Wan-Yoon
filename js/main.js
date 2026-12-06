@@ -162,6 +162,9 @@
   /* ---------- awards ---------- */
   $("#awards").innerHTML=WY.awards.map(a=>`<li class="nY"><div><span class="ko">${esc(a.ko)}</span><span class="en">${esc(a.en)}</span></div></li>`).join("");
 
+  /* ---------- training / workshops ---------- */
+  $("#training").innerHTML=WY.cv.training.map(t=>`<li><span>${esc(t.year)}</span><div><span class="ko">${esc(t.ko)}</span><span class="en">${esc(t.en)}</span></div></li>`).join("");
+
   /* ---------- research ---------- */
   $("#interests").innerHTML=WY.interests.map(x=>`<li><span class="ko">${esc(x.ko)}</span><span class="en">${esc(x.en)}</span></li>`).join("");
   $("#projects").innerHTML=WY.works.map(w=>`<article class="proj reveal">
@@ -203,7 +206,7 @@
   const C=WY.contact, tba=`<span class="t"><span class="ko">업데이트 예정</span><span class="en">Coming soon</span></span>`;
   $("#cEmail").innerHTML=C.email?`<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`:tba;
   $("#cCv").innerHTML=C.cv?`<a href="${esc(C.cv)}">CV — <span class="ko">보기·PDF</span><span class="en">view · PDF</span> ↗</a>`:tba;
-  const soc=[...(C.instagram||[]).map(i=>`<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.handle)} ↗</a>`), C.youtube&&`<a href="${esc(C.youtube)}" target="_blank" rel="noopener">YouTube — SNUP ↗</a>`].filter(Boolean);
+  const soc=[...(C.instagram||[]).map(i=>`<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.handle)} ↗</a>`), ...(C.youtube||[]).map(y=>`<a href="${esc(y.url)}" target="_blank" rel="noopener">${esc(y.label)} ↗</a>`)].filter(Boolean);
   $("#cSocial").innerHTML=soc.length?soc.join("<br>"):tba;
   ["cEmail","cCv","cSocial"].forEach(id=>$("#"+id).classList.remove("tba"));
   $("#yr").textContent=new Date().getFullYear();

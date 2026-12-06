@@ -172,14 +172,10 @@ WY.youtubeChannel = "https://www.youtube.com/@snup1185/videos";
 
 /* Research & technology projects */
 WY.works = [
-  { id:"sonograph", year:"2026—", title:"Sonograph", tag:"Web Audio · DSP · Education",
-    ko:"수학 함수를 실시간으로 동기화된 그래프와 소리로 변환하는 브라우저 기반 인터랙티브 도구. 함수→오디오 4단계 매핑 모델, 오디오 안전(볼륨·클리핑) 설계, 7단계 학습 커리큘럼을 포함한 PRD v2.0을 직접 작성했다.",
-    en:"A browser-based tool that turns mathematical functions into synchronized graphs and sound — with a four-layer function-to-audio mapping model, audio-safety design and a seven-module curriculum (PRD v2.0).",
-    stack:["React 18","TypeScript","AudioWorklet","Supabase"], status:"In development", visual:"sono" },
-  { id:"gesture", year:"2026", title:"Hand → Sound", tag:"Interactive Audiovisual",
-    ko:"MediaPipe 손 추적을 TouchDesigner(TOP·CHOP·SOP)에서 받아 Ableton Live 파라미터를 제어하는 실시간 오디오비주얼 시스템. 엄지·검지의 거리 대신 두 손가락이 이루는 상대 회전각 atan2(Δy, Δx)를 제어 신호로 사용한다.",
-    en:"MediaPipe hand tracking into TouchDesigner, driving Ableton Live in real time. Instead of pinch distance, the relative rotation angle of thumb and index — atan2(Δy, Δx) — becomes the control signal.",
-    stack:["TouchDesigner","MediaPipe","Ableton Live","BlackHole 16ch"], status:"Ongoing", visual:"hand" },
+  { id:"touchdesigner", year:"2026—", title:"TouchDesigner Studies", tag:"Real-time Visuals · Interaction",
+    ko:"TouchDesigner로 소리와 움직임, 센서 입력을 실시간 영상과 인터랙션으로 연결하는 연구. 여의도 미디어아트랩 TouchDesigner 입문 및 센서 과정(인터랙션·심화)과 Max↔TouchDesigner 연동 워크숍을 거치며 기초부터 쌓아 가고 있다. 스터디 결과물 아카이브 업데이트 예정.",
+    en:"Studies in TouchDesigner — linking sound, movement and sensor input to real-time image and interaction. Built up step by step through the Yeouido Media Art Lab courses (intro, sensors, interaction, advanced) and a Max ↔ TouchDesigner workshop. Study archive coming soon.",
+    stack:["TouchDesigner","TOP · CHOP · SOP","Sensors","Max ↔ TD"], status:"Ongoing", visual:"td" },
   { id:"max", year:"—", title:"Max/MSP Studies", tag:"Signal Processing · Interaction",
     ko:"음악적 아이디어를 신호처리와 인터랙션으로 구현하는 Max/MSP 패치 연구. 작품 및 패치 아카이브 업데이트 예정.",
     en:"Ongoing Max/MSP patches that implement musical ideas as signal processing and interaction. Patch archive coming soon.",
@@ -206,6 +202,7 @@ WY.awards = [
   { year:"", ko:"계원예술고등학교 콩쿠르 1위", en:"1st Prize, Kaywon Arts High School Concours" },
   { year:"", ko:"삼육대학교 콩쿠르 2위", en:"2nd Prize, Sahmyook University Concours" },
   { year:"", ko:"서울대학교 관악콩쿠르 3위 (1·2위 없음)", en:"3rd Prize (no 1st or 2nd awarded), SNU Wind & Percussion Concours" },
+  { year:"", ko:"서울대학교 성적 우수 장학생", en:"Academic Excellence Scholarship, Seoul National University" },
   { year:"", ko:"경기도의회 표창 — 지역 예술활동 및 지역 문화발전 공로", en:"Commendation, Gyeonggi Provincial Council — for contributions to regional arts and culture" },
 ];
 
@@ -221,15 +218,25 @@ WY.cv = {
     { ko:"오케스트라 및 오페라, 윈드앙상블, 현대음악, 작곡발표 등 다수 연주", en:"Numerous orchestra, opera, wind ensemble, contemporary music and composition-premiere performances" },
   ],
   activities:[
+    { year:"2020—", ko:"서울대학교 중앙재즈동아리 JIVE 활동 (2020.03–현재) — 2022년 2학기 부회장, 2023년 1학기 회장, 빅밴드 편곡·지휘", en:"SNU Jazz Club JIVE (Mar 2020–present) — Vice President (Fall 2022), President (Spring 2023); big band arranger & conductor" },
     { year:"2021", ko:"서울대학교 × 시흥시 음악멘토링 사업 멘토 (3월–12월)", en:"Mentor, SNU × Siheung City Music Mentoring Program (Mar–Dec)" },
     { year:"2024", ko:"서울대학교 방송 SUB 〈내가 미치도록 사랑한 취미〉 출연", en:"Featured on SNU Broadcasting (SUB)" },
+    { year:"2024", ko:"서울대학교 중앙동아리 SCSC 활동 (2학기)", en:"Member, SCSC — SNU central club (Fall 2024)" },
+  ],
+  training:[
+    { year:"2026", ko:"여의도 미디어아트랩 TouchDesigner 입문 및 센서 과정 (인터랙션·심화) 워크숍", en:"TouchDesigner intro & sensor courses (interaction, advanced), Yeouido Media Art Lab" },
+    { year:"2026", ko:"〈Workshop #028 Max to TD, TD to Max — 인터랙션 연구 및 실험〉 워크숍 (02.08)", en:"Workshop #028 “Max to TD, TD to Max — interaction research & experiments” (8 Feb)" },
+    { year:"2025", ko:"레코드팩토리 사운드디자이너 코스 수료 (180시간, 05.30)", en:"Sound Designer Course (180 hrs), Record Factory — completed 30 May" },
+    { year:"2025", ko:"2025 KOBA 세미나 (한국음향예술인협회 주관, 05.22) — AI 시대 사운드 디자인의 창의성, 라이브 콘텐츠 믹스 테크닉, 밴드 사운드 메이킹, 대중음악 믹싱의 명료도·공간감·레벨", en:"KOBA 2025 seminars, Korea Sound Artists Association (22 May) — creativity in sound design in the AI era, live-content mixing, band sound-making, clarity, space and level in pop mixing" },
+    { year:"2025", ko:"서울대학교 융합과학기술대학원 음악오디오연구실(MARG) 인턴 (01.01–02.28)", en:"Intern, Music & Audio Research Group (MARG), Graduate School of Convergence Science and Technology, SNU (Jan–Feb)" },
+    { year:"", ko:"창업런치콘서트 세미나 참석", en:"Startup Lunch Concert seminar" },
   ],
   credentials:[
     { ko:"Avid Pro Tools Specialist 공인 자격", en:"Avid Pro Tools Specialist (certified)" },
     { ko:"예술인 활동증명 (한국예술인복지재단)", en:"Certified professional artist, Korean Artists Welfare Foundation" },
   ],
-  coursework:{ ko:"음악 프로덕션 & 엔지니어링, 음악 프로덕션, 멀티미디어 음악, 음향학, 전자음악, Max/MSP · 오디오 아카데미 6개월 이상 수강 · Dolby Atmos 이론 독학",
-               en:"Music Production & Engineering, Music Production, Multimedia Music, Acoustics, Electronic Music, Max/MSP · 6+ months at an audio academy · self-study of Dolby Atmos theory" },
+  coursework:{ ko:"음악 프로덕션 & 엔지니어링, 음악 프로덕션, 멀티미디어 음악, 음향학, 전자음악, Max/MSP · 레코드팩토리 사운드디자이너 코스(180시간) 수료 · Dolby Atmos 이론 독학",
+               en:"Music Production & Engineering, Music Production, Multimedia Music, Acoustics, Electronic Music, Max/MSP · Sound Designer Course (180 hrs), Record Factory · self-study of Dolby Atmos theory" },
   skills:"Pro Tools · Ableton Live · Max/MSP · TouchDesigner · MediaPipe · Dorico · Web Audio / JavaScript",
 };
 
@@ -243,6 +250,7 @@ WY.contact = {
   email: "best0.yoon@gmail.com",
   instagram: [ { handle:"@best0yoon", url:"https://www.instagram.com/best0yoon/" },
                { handle:"@0_vibes0", url:"https://www.instagram.com/0_vibes0/" } ],
-  youtube: "https://www.youtube.com/@snup1185/videos",
+  youtube: [ { label:"YouTube — SNUP", url:"https://www.youtube.com/@snup1185/videos" },
+             { label:"YouTube — SNU JIVE", url:"https://www.youtube.com/@snujive1842" } ],
   cv: "cv.html",
 };
