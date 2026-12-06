@@ -1,0 +1,248 @@
+/* ==========================================================================
+   SITE DATA — edit this file to update the website AND the CV (cv.html).
+   - Dates "YYYY-MM-DD". For a range add `end`. Undated → date:"".
+   - `img`: poster file name (without .webp) in assets/img/posters/. Optional.
+   - `role`: your part. Empty → "역할 업데이트 예정 / Role TBA".
+   - `cat`: orchestra | opera | jazz | contemporary | ensemble
+   - `cv:1` → listed in the CV (cv.html). `en`: English title used in the EN CV.
+   - `check:1` marks details that still need confirming.
+   ========================================================================== */
+window.WY = window.WY || {};
+
+WY.performances = [
+  // ── 2027 ─────────────────────────────────────────────
+  { date:"2027-07-04", title:"윤완 타악기 독주회 — 엘림아트센터 선데이 콘서트", en:"Wan Yoon Percussion Recital — Elim Art Center Sunday Concert", sub:"Solo Recital", venue:"엘림아트센터", venueEn:"Elim Art Center, Seoul", cat:"contemporary", role:"Solo Recital", cv:1 },
+  // ── 2026 ─────────────────────────────────────────────
+  { date:"2026-12-27", title:"작곡가 이철 작곡발표회 〈In-Between〉", en:"Composer Lee Cheol — Composition Recital “In-Between”", sub:"Composition recital", venue:"플랫폼엘", venueEn:"Platform-L, Seoul", cat:"contemporary", role:"", cv:1 },
+  { date:"2026-12-26", title:"철원소년소녀합창단 제27회 정기연주회", en:"Cheorwon Boys & Girls Choir — 27th Regular Concert", sub:"Special guest — Yoon Wan Trio", venue:"철원 청소년회관 홀", venueEn:"Cheorwon Youth Center Hall", cat:"ensemble", role:"Guest — Yoon Wan Trio", img:"IMG_3817", cv:1 },
+  { date:"2026-11-29", title:"Orchestra Ferne 창단연주회 (제1회 정기연주회)", en:"Orchestra Ferne — Inaugural Concert", sub:"From Baroque to Classicism — C.P.E. Bach · Mozart · Beethoven", venue:"부천시민회관 대공연장", venueEn:"Bucheon Citizens’ Hall", cat:"orchestra", role:"", img:"IMG_3837", cv:1 },
+  { date:"2026-11-22", title:"SNU JIVE 30th Anniversary Concert", en:"SNU JIVE 30th Anniversary Concert", sub:"Seoul National University Jazz Club", venue:"All That Jazz", venueEn:"All That Jazz, Seoul", cat:"jazz", role:"Conductor · JIVE Big Band", img:"IMG_3668", cv:1 },
+  { date:"2026-11-07", title:"가을에는 재즈 — 자이브 정기공연", en:"SNU JIVE Regular Concert “Jazz in Autumn”", sub:"JIVE Big Band 3기 · Dir. 윤완", venue:"종로 팡타개라지", venueEn:"Panta Garage, Jongno", cat:"jazz", role:"Director · JIVE Big Band", img:"IMG_3840", alt:["IMG_3841"], cv:1 },
+  { date:"2026-10-25", title:"코랄 TGY 15주년 기념 음악회 — 하이든 〈천지창조〉", en:"Chorale TGY 15th Anniversary — Haydn “The Creation”", sub:"J. Haydn — Die Schöpfung", venue:"부천아트센터 콘서트홀", venueEn:"Bucheon Arts Center Concert Hall", cat:"ensemble", role:"", cv:1 },
+  { date:"2026-09-12", title:"월드필하모닉오케스트라 〈양양 바다 오케스트라 이야기〉", en:"World Philharmonic Orchestra — “Yangyang Sea Orchestra Story”", sub:"Outdoor concert", venue:"쏘타스위트 양양 그랑베이 광장", venueEn:"Sotta Suite Yangyang", cat:"orchestra", role:"", cv:1 },
+  { date:"2026-07-06", title:"STUDIO2021 작곡 연주회 — Zigzag for Speaking Percussionist", en:"STUDIO2021 Composition Concert — “Zigzag for Speaking Percussionist”", sub:"타악기 솔로 · Percussion solo", venue:"서울대학교 콘서트홀", venueEn:"SNU Concert Hall", cat:"contemporary", role:"Percussion solo", cv:1 },
+  { date:"2026-06-07", title:"Leonard Bernstein “MASS” — 렉처 리사이틀", en:"L. Bernstein “MASS” — Lecture Recital (conductor Kim Sungjin, DMA research)", sub:"김성진 지휘자 박사과정 연구발표회 · Terroir Youth Choir & Singsingchoir", venue:"종로교회", venueEn:"Jongno Presbyterian Church", cat:"ensemble", role:"", img:"IMG_3839", cv:1 },
+  { date:"2026-05-14", title:"서울대학교 작곡과 졸업연주회", en:"SNU Composition Department Graduation Concert", sub:"타악기 객원 · Guest percussion", venue:"서울대학교 콘서트홀", venueEn:"SNU Concert Hall", cat:"contemporary", role:"Guest percussion", cv:1 },
+  { date:"2026-02-28", title:"인천 국제합창대회 — 떼루와합창단 연주", en:"Korea International Choir Competition — with Terroir Choir", sub:"Korea International Choir Competition 2026", venue:"인천대학교 대강당", venueEn:"Incheon National University", cat:"ensemble", role:"with Terroir Choir", img:"IMG_3889", cv:1 },
+  { date:"2026-01-17", title:"음악의빛 현악전문학원 정기연주회", en:"Light of Music String Academy — Regular Concert", sub:"", venue:"경기광주청소년수련관", venueEn:"Gwangju Youth Center, Gyeonggi", cat:"orchestra", role:"", cv:1 },
+  { date:"2026-01-04", title:"자이브 겨울 정기공연", en:"SNU JIVE Winter Concert", sub:"JIVE Big Band 2기 · 지휘 윤완", venue:"종로 팡타개라지", venueEn:"Panta Garage, Jongno", cat:"jazz", role:"Conductor · Vibraphone", img:"IMG_3873", alt:["IMG_3874"], cv:1 },
+  // ── 2025 ─────────────────────────────────────────────
+  { date:"2025-12-03", title:"코리아합창페스티벌", en:"Korea Choral Festival", sub:"", venue:"부천아트센터", venueEn:"Bucheon Arts Center", cat:"ensemble", role:"", cv:1 },
+  { date:"2025-11-15", title:"Yoon Wan Quartet — Live Stage", en:"Yoon Wan Quartet — Live", sub:"윤완 Vib. · 서한결 Pf. · 이예녹 Bs. · 유한결 Dr.", venue:"역삼 블루밍", venueEn:"Blueming, Yeoksam", cat:"jazz", role:"Leader · Vibraphone", img:"yoonwan-quartet", cv:1 },
+  { date:"2025-09-01", title:"sideCHAIN & FRIENDS 홍콩 공연", en:"sideCHAIN & FRIENDS — Hong Kong", sub:"Hong Kong", venue:"Fountain de Chopin, Hong Kong", venueEn:"Fountain de Chopin, Hong Kong", cat:"ensemble", role:"", cv:1 },
+  { date:"2025-08-16", title:"하남지역오케스트라 연합 초청공연", en:"Hanam Regional Orchestras — Joint Invitational Concert", sub:"", venue:"하남문화예술회관 대극장", venueEn:"Hanam Arts Center", cat:"orchestra", role:"", cv:1 },
+  { date:"2025-08-16", title:"하남 버스킹 공연", en:"Hanam Busking Concert", sub:"Outdoor", venue:"하남 미사호수공원 야외 원형무대", venueEn:"Misa Lake Park, Hanam", cat:"ensemble", role:"", cv:1 },
+  { date:"2025-08-08", title:"도봉청소년오케스트라 정기연주회", en:"Dobong Youth Orchestra — Regular Concert", sub:"", venue:"도봉구민회관 하모니홀", venueEn:"Dobong-gu Community Hall", cat:"orchestra", role:"", cv:1 },
+  { date:"2025-07-08", title:"SNU JIVE 홈커밍 공연 — Live by Jive", en:"SNU JIVE Homecoming Concert", sub:"Seoul Nat’l Univ. Jazz Club, est. 1996", venue:"사당 entry55", venueEn:"entry55, Sadang", cat:"jazz", role:"", img:"IMG_3875", cv:1 },
+  { date:"2025-06-13", title:"SNU Ensemble Academy 현대음악 기획연주 “Exploration of White”", en:"SNU Ensemble Academy — “Exploration of White” (contemporary music)", sub:"J. Adams · S. Sciarrino", venue:"서울대학교 예술관 콘서트홀", venueEn:"SNU Arts Hall", cat:"contemporary", role:"", img:"IMG_3893", cv:1 },
+  { date:"2025-05-03", title:"자이브 봄 기획공연", sub:"SNU JIVE", venue:"낙성대 롤링락70s", cat:"jazz", role:"", img:"IMG_3876" },
+  { date:"2025-04-27", title:"서울 심포닉 윈드 오케스트라 제5회 정기연주회", en:"Seoul Symphonic Wind Orchestra — 5th Regular Concert", sub:"Winds Across Cultures", venue:"예술의전당 콘서트홀", venueEn:"Seoul Arts Center Concert Hall", cat:"orchestra", role:"", img:"IMG_3926", cv:1 },
+  { date:"2025-03-15", title:"SNU Percussion Ensemble", sub:"M. Burritt · A. Weinberg · S. Snowden · I. Xenakis", venue:"서울대학교 49동 예술관 콘서트홀", cat:"contemporary", role:"", img:"IMG_3870", school:1 },
+  { date:"2025-03-08", title:"안덕환 Quartet — Live Stage", en:"Deokhwan An Quartet — Live", sub:"윤완 Vib. · 조민주 Pf. · 안덕환 Bs. · 김범준 Dr.", venue:"역삼 블루밍", venueEn:"Blueming, Yeoksam", cat:"jazz", role:"Vibraphone", img:"IMG_3890", cv:1 },
+  { date:"2025-02-23", title:"Jazz Fall in Love", en:"Jazz Fall in Love", sub:"with 안석진 재즈 콰르텟", venue:"SFACTORY Lounge", venueEn:"SFACTORY, Seoul", cat:"jazz", role:"", img:"IMG_8141", cv:1 },
+  { date:"2025-02-22", title:"Under the Stars — 도영전자산업", sub:"P. 장호연 · B. 김도영 · V. 구동희 · G. 허수웅 · D. 윤완", venue:"Seoul", cat:"jazz", role:"Drums", img:"IMG_3923" },
+  { date:"2025-01-11", title:"OON4 Quartet", en:"OON4 Quartet — Live", sub:"Doyoung Kim · Suwoong Heo · Wooyong Lee · Wan Yoon", venue:"서울소사이어티클럽", venueEn:"Seoul Society Club, Mapo", cat:"jazz", role:"Drums", img:"IMG_3891", cv:1 },
+  // ── 2024 ─────────────────────────────────────────────
+  { date:"2024-12-28", end:"2024-12-29", title:"공연예술창작소 예술은 감자다 — 〈양촌리 러브 스캔들〉", en:"Opera “Yangchon-ri Love Scandal” (after L’elisir d’amore)", sub:"〈전원일기〉판 사랑의 묘약 — G. Donizetti", venue:"아르코예술극장 대극장", venueEn:"Arko Arts Theater", cat:"opera", role:"", img:"IMG_3894", cv:1 },
+  { date:"2024-12-28", title:"SNU JIVE 겨울 정기공연", en:"SNU JIVE Winter Concert", sub:"서울대 중앙재즈동아리 자이브", venue:"종로 팡타개라지", venueEn:"Panta Garage, Jongno", cat:"jazz", role:"", img:"IMG_3877", cv:1 },
+  { date:"2024-12-20", title:"STUDIO2021 기획 연주회 — 작품 발표회", sub:"현대 음악 연주 및 제작 실습 연계 프로그램", venue:"서울대학교 미술관 오디토리움", cat:"contemporary", role:"", img:"IMG_3869" },
+  { date:"2024-12-12", title:"제13회 평화의 합창제", en:"13th Peace Choral Festival", sub:"한국교회합창단총연합회", venue:"꽃재교회", venueEn:"Kkotjae Church", cat:"ensemble", role:"", img:"IMG_3895", cv:1 },
+  { date:"2024-12-07", title:"OON4 Quartet", en:"OON4 Quartet — Live", sub:"", venue:"에릭스펍", venueEn:"Eric’s Pub", cat:"jazz", role:"", cv:1 },
+  { date:"2024-11-30", title:"SNU Symphony Orchestra — 협주곡의 밤", sub:"지휘 장윤성", venue:"서울대학교 예술관 콘서트홀", cat:"orchestra", role:"", img:"IMG_3868", school:1 },
+  { date:"2024-11-15", title:"SNU Wind Ensemble Concert", sub:"Dukas · Gabrieli · Mozart · Mendelssohn · Strauss", venue:"서울대학교 음악대학 49동 콘서트홀", cat:"orchestra", role:"", img:"IMG_3867", school:1 },
+  { date:"2024-11-06", end:"2024-11-08", title:"IRCAM Forum Workshops — Hors les murs @Seoul", sub:"Seoul National University × Arts Korea Lab", venue:"서울대학교 관악캠퍼스 & 아트코리아랩", cat:"contemporary", role:"", img:"IMG_3864", check:1 },
+  { date:"2024-11-04", title:"SNU JIVE 가을 기획공연", en:"SNU JIVE Autumn Concert", sub:"서울대 중앙재즈동아리 자이브", venue:"나음아트홀", venueEn:"Naeum Art Hall", cat:"jazz", role:"Conductor", img:"IMG_3878", cv:1 },
+  { date:"2024-11-03", title:"서울 심포닉 윈드 오케스트라 제4회 정기연주회", en:"Seoul Symphonic Wind Orchestra — 4th Regular Concert", sub:"Amazing Grace", venue:"예술의전당 콘서트홀", venueEn:"Seoul Arts Center Concert Hall", cat:"orchestra", role:"", img:"IMG_3927", cv:1 },
+  { date:"2024-10-31", title:"SNU Philharmonic Orchestra", sub:"R. Strauss · C. M. v. Weber · M. Ravel", venue:"서울대학교 음악대학 49동 콘서트홀", cat:"orchestra", role:"", img:"IMG_3866", school:1 },
+  { date:"2024-10-29", title:"군포 프렌즈 합창단 제16회 정기연주회 〈Te Deum〉", en:"Gunpo Friends Choir — 16th Regular Concert “Te Deum”", sub:"A. Dvořák · W. A. Mozart", venue:"군포문화예술회관 수리홀", venueEn:"Gunpo Arts Center", cat:"ensemble", role:"", img:"IMG_3900", cv:1 },
+  { date:"2024-10-25", end:"2024-11-02", title:"푸치니 서거 100주년 기념 Puccini Opera Festival", sub:"Manon Lescaut · La Bohème · Tosca · Madama Butterfly · Il Trittico", venue:"서울대학교 음악대학 49동 예술관 콘서트홀", cat:"opera", role:"", img:"IMG_3865", school:1 },
+  { date:"2024-10-10", title:"SNU Symphony Orchestra 정기연주회", sub:"지휘 장윤성", venue:"롯데콘서트홀", cat:"orchestra", role:"", img:"IMG_3863", school:1 },
+  { date:"2024-10-10", title:"코랄 TGY 13주년 기념 음악회 — A Night of Romantic Music", sub:"F. Mendelssohn · 김효근", venue:"영산아트홀", cat:"ensemble", role:"", img:"IMG_3905" },
+  { date:"2024-09-12", title:"스마일오케스트라 힐링포르테 11기 정기연주회", en:"Smile Orchestra “Healing Forte” — 11th Regular Concert", sub:"", venue:"과천문화회관 대극장", venueEn:"Gwacheon Civic Center", cat:"orchestra", role:"", cv:1 },
+  { date:"2024-09-08", title:"경희대학교 한의과대학 오케스트라 〈선음〉 20주년 기념 연주회", en:"Kyung Hee Univ. College of Korean Medicine Orchestra “Suneum” — 20th Anniversary", sub:"Sibelius · Rachmaninoff · Dvořák", venue:"구리아트홀 코스모스대극장", venueEn:"Guri Art Hall", cat:"orchestra", role:"", img:"IMG_3901", cv:1 },
+  { date:"2024-08-16", end:"2024-08-17", title:"2024 경기뮤직 ON 〈My Collection〉", en:"Gyeonggi Music ON 2024 “My Collection”", sub:"여름, 밤, 해변 — with JIVE", venue:"안산 방아머리해변", venueEn:"Bangameori Beach, Ansan", cat:"jazz", role:"", img:"IMG_3902", cv:1 },
+  { date:"2024-07-02", title:"SNU JIVE 홈커밍 공연", en:"SNU JIVE Homecoming Concert", sub:"서울대학교 중앙재즈동아리 자이브", venue:"사당 entry55", venueEn:"entry55, Sadang", cat:"jazz", role:"", img:"IMG_3879", cv:1 },
+  { date:"2024-06-29", title:"아트밸리 아산 제1회 오페라 축제 — 〈사랑의 묘약〉", en:"Art Valley Asan 1st Opera Festival — “L’elisir d’amore” (New Seoul Philharmonic)", sub:"뉴서울필하모닉 오케스트라 · G. Donizetti", venue:"아산 경찰인재개발원 차일혁홀", venueEn:"Asan", cat:"opera", role:"", img:"IMG_3928", cv:1 },
+  { date:"2024-06-22", title:"아트밸리 아산 제1회 오페라 축제 — 〈잔니 스키키〉", en:"Art Valley Asan 1st Opera Festival — “Gianni Schicchi” (New Seoul Philharmonic)", sub:"뉴서울필하모닉 오케스트라 · G. Puccini", venue:"아산 경찰인재개발원 차일혁홀", venueEn:"Asan", cat:"opera", role:"", img:"IMG_3931", cv:1 },
+  { date:"2024-06-01", title:"SNU Philharmonic Orchestra — 협주곡의 밤", sub:"SNU MUSIC", venue:"서울대학교 음악대학 예술관(49동) 콘서트홀", cat:"orchestra", role:"", img:"IMG_3862", school:1 },
+  { date:"2024-05-31", title:"국경없는 오케스트라 — 탈북민 청소년과 합주", en:"Orchestra Without Borders — with North Korean defector youth", sub:"북한이탈주민 하나원 마음쉼터 개소식", venue:"하나원", venueEn:"Hanawon", cat:"orchestra", role:"", cv:1 },
+  { date:"2024-05-29", title:"SNU 심포니 오케스트라 정기연주회", sub:"J. Brahms · G. Mahler", venue:"서울대학교 문화관 대강당", cat:"orchestra", role:"", img:"IMG_3861", school:1 },
+  { date:"2024-05-25", title:"스누포 정기연주회 — 차이코프스키 〈비창〉", en:"SNUPO Regular Concert — Tchaikovsky Symphony No. 6", sub:"차이코프스키 우울한 세레나데 · 교향곡 제6번 〈비창〉", venue:"과천문화회관 대극장", venueEn:"Gwacheon Civic Center", cat:"orchestra", role:"", cv:1 },
+  { date:"2024-05-25", title:"서울대학교 의과대학 〈HACKING MEDICINE〉 행사 공연", en:"SNU College of Medicine “Hacking Medicine” — Performance", sub:"", venue:"서울대학교", venueEn:"Seoul National University", cat:"ensemble", role:"", cv:1 },
+  { date:"2024-05-24", title:"SNU Wind Ensemble Concert", sub:"M. Ravel · A. Márquez · A. Reed", venue:"서울대학교 음악대학 49동 콘서트홀", cat:"orchestra", role:"", img:"IMG_3860", school:1 },
+  { date:"2024-05-09", title:"SNU JIVE 5월 기획공연", en:"SNU JIVE May Concert", sub:"서울대 재즈 동아리 자이브", venue:"서울대학교 문화관 중강당", venueEn:"SNU Cultural Center", cat:"jazz", role:"", img:"IMG_3881", alt:["IMG_3880"], cv:1 },
+  { date:"2024-05-04", title:"협주곡의 밤 — SNU Symphony Orchestra", sub:"Salieri · Mozart · Bruch", venue:"서울대학교 음악대학 콘서트홀", cat:"orchestra", role:"", img:"IMG_3859", school:1 },
+  { date:"2024-05-02", title:"SNU Philharmonic Orchestra", sub:"Dvořák · Spohr · Elgar", venue:"서울대학교 문화관 대강당", cat:"orchestra", role:"", img:"IMG_3858", school:1 },
+  { date:"2024-04-26", title:"SNU Symphonic Band 2024 봄 정기연주회", sub:"Kim · Jolivet · Varèse · Takemitsu · Schönberg · Andriessen · Adams", venue:"서울대학교 음악대학 49동 콘서트홀", cat:"orchestra", role:"", img:"IMG_3857", school:1 },
+  { date:"2024-04-17", title:"서울대학교 방송 SUB 〈내가 미치도록 사랑한 취미〉 출연", en:"Featured on SNU Broadcasting (SUB)", sub:"Media", venue:"SUB 서울대학교 방송국", venueEn:"SUB, Seoul National University", cat:"ensemble", role:"Featured", cv:1 },
+  { date:"2024-04-14", title:"성북구 교회연합회 부활절 찬양제", en:"Seongbuk Church Association Easter Concert", sub:"", venue:"맑은샘 광천교회", venueEn:"Gwangcheon Church", cat:"ensemble", role:"", cv:1 },
+  { date:"2024-01-05", title:"SNU JIVE × YONSEI SOWHAT 연합공연", en:"SNU JIVE × Yonsei SOWHAT Joint Concert", sub:"", venue:"홍대 플렉스라운지", venueEn:"Flex Lounge, Hongdae", cat:"jazz", role:"", cv:1 },
+  // ── 2023 ─────────────────────────────────────────────
+  { date:"2023-12-27", title:"SNU JIVE 겨울 정기공연", en:"SNU JIVE Winter Concert", sub:"Wednesday Jazz Night", venue:"종로 팡타개라지", venueEn:"Panta Garage, Jongno", cat:"jazz", role:"", img:"IMG_3882", cv:1 },
+  { date:"2023-11-30", title:"SNU Philharmonic Orchestra 정기연주회", sub:"Dvořák · Debussy · R. Strauss · Rimsky-Korsakov · Tchaikovsky", venue:"서울대학교 문화관 대강당", cat:"orchestra", role:"", img:"IMG_3856", school:1 },
+  { date:"2023-11-29", title:"SNU Symphony Orchestra", sub:"A. Vivaldi · J. Haydn · W. A. Mozart", venue:"서울대학교 문화관 대강당", cat:"orchestra", role:"", img:"IMG_3855", school:1 },
+  { date:"2023-11-28", title:"SNU Wind Ensemble", sub:"Copland · Gershwin · Shaw · Bernstein", venue:"서울대학교 73동 문화관 대강당", cat:"orchestra", role:"", img:"IMG_3854", school:1 },
+  { date:"2023-11-20", title:"SNU Symphony Orchestra", sub:"Verdi · Mozart · Offenbach · Liszt · Wagner · Gounod · Saint-Saëns", venue:"서울대학교 문화관 대강당", cat:"orchestra", role:"", img:"IMG_3853", school:1 },
+  { date:"2023-11-11", title:"서울대학교 인문대 AFP 송년회 공연", en:"SNU College of Humanities AFP — Year-end Concert", sub:"", venue:"서울대학교", venueEn:"Seoul National University", cat:"jazz", role:"", cv:1 },
+  { date:"2023-11-03", title:"SNU JIVE 가을 기획공연", en:"SNU JIVE Autumn Concert", sub:"", venue:"낙성대 롤링락 70s", venueEn:"Rolling Rock 70s, Nakseongdae", cat:"jazz", role:"", cv:1 },
+  { date:"2023-11-02", end:"2023-11-04", title:"제33회 서울대학교 음악대학 정기 오페라 — 모차르트 〈후궁으로부터의 도주〉", sub:"W. A. Mozart — Die Entführung aus dem Serail", venue:"서울대학교 문화관 대강당", cat:"opera", role:"", img:"IMG_3852", school:1 },
+  { date:"2023-09-10", title:"HYPERSONIC FEST 2023 — Hong Kong", en:"HYPERSONIC FEST 2023, Hong Kong", sub:"Hong Kong", venue:"九龍灣展貿中心 Rotunda 2, Hong Kong", venueEn:"KITEC Rotunda 2, Hong Kong", cat:"ensemble", role:"", img:"IMG_3912", alt:["IMG_3911"], cv:1 },
+  { date:"2023-09-01", title:"SNUPO 제61회 정기연주회", sub:"Weber · Tchaikovsky · Dvořák", venue:"서울대학교 문화관 대강당", cat:"orchestra", role:"", img:"IMG_3903" },
+  { date:"2023-07-24", title:"Jayson Chan 기획공연 〈자아상〉", sub:"陳曉智", venue:"홍대 벨로주", cat:"ensemble", role:"", img:"IMG_2602" },
+  { date:"2023-06-14", title:"SNU Symphony Orchestra — Beethoven Symphony", sub:"No. 2, Op. 36 · No. 5, Op. 67", venue:"서울대학교 문화관 대강당", cat:"orchestra", role:"", img:"IMG_3851", school:1 },
+  { date:"2023-05-31", title:"SNU Symphony Orchestra", sub:"J. Strauss Jr. · J. Sibelius · P. I. Tchaikovsky", venue:"서울대학교 문화관 대강당", cat:"orchestra", role:"", img:"IMG_3848", school:1 },
+  { date:"2023-05-30", title:"SNU Wind Ensemble — Strauss & Mozart", sub:"2023 Spring SNU Wind Ensemble Concert", venue:"서울대학교 73동 문화관 대강당", cat:"orchestra", role:"", img:"IMG_3850", school:1 },
+  { date:"2023-05-26", title:"SNU Symphonic Band Concert", sub:"Weill · Rautavaara · Hindemith", venue:"서울대학교 73동 문화관 대강당", cat:"orchestra", role:"", img:"IMG_3849", school:1 },
+  { date:"2023-05-13", title:"TGY 오케스트라 — 코믹 오페라 〈사랑의 묘약〉", en:"TGY Orchestra — Comic Opera “L’elisir d’amore”", sub:"G. Donizetti", venue:"양산문화예술회관 대공연장", venueEn:"Yangsan Arts Center", cat:"opera", role:"", img:"IMG_3910", cv:1 },
+  { date:"2023-05-04", title:"SNU JIVE 5월 기획공연 — Let’s JIVE!", en:"SNU JIVE May Concert “Let’s JIVE!”", sub:"If you have a spare time, why don’t you jazz", venue:"서울대학교 문화관 중강당", venueEn:"SNU Cultural Center", cat:"jazz", role:"", img:"IMG_3883", cv:1 },
+  { date:"2023-04-08", title:"스누포 브람스 프로젝트 연주회", en:"SNUPO Brahms Project", sub:"", venue:"과천시민회관 대극장", venueEn:"Gwacheon Civic Center", cat:"orchestra", role:"", cv:1 },
+  { date:"2023-04-07", title:"SNU Percussion Ensemble 정기연주회", en:"SNU Percussion Ensemble (SNUP) — Annual Concert", sub:"Akiho · Glass (arr. 윤완) 외", venue:"서울대학교 음악대학 49동 콘서트홀", venueEn:"SNU College of Music", cat:"contemporary", role:"Percussion · Arranger (Glass “Opening”)", img:"IMG_3847", alt:["IMG_3937"], cv:1 },
+  { date:"2023-03-02", title:"SNUPO 제60회 정기연주회", sub:"J. Strauss II · A. Borodin · H. Berlioz", venue:"서울대학교 문화관 대강당", cat:"orchestra", role:"", img:"IMG_3904", check:1 },
+  { date:"2023-01-13", title:"SNU JIVE 겨울 정기공연", en:"SNU JIVE Winter Concert", sub:"서울대 재즈동아리", venue:"역삼 앰플라운지", venueEn:"Ample Lounge, Yeoksam", cat:"jazz", role:"", img:"IMG_3884", cv:1 },
+  // ── 2022 ─────────────────────────────────────────────
+  { date:"2022-12-24", title:"Cinema Christmas Symphony — with Pageturner Orchestra", en:"Cinema Christmas Symphony — Pageturner Orchestra", sub:"크리스마스 영화음악 콘서트", venue:"마포아트센터 아트홀맥", venueEn:"Mapo Art Center", cat:"orchestra", role:"Guest percussion", img:"IMG_3914", cv:1 },
+  { date:"2022-11-19", title:"SNUGO 제8회 정기연주회 — Rachmaninoff", en:"SNUGO 8th Regular Concert — Rachmaninoff", sub:"Rhapsody on a Theme of Paganini · Symphony No. 2", venue:"서울대학교 문화관 대강당", venueEn:"SNU Cultural Center", cat:"orchestra", role:"", img:"IMG_3918", cv:1 },
+  { date:"2022-11-15", title:"2022 삶과 나눔 콘서트", en:"“Life & Sharing” Charity Concert 2022", sub:"HK와 함께하는 행복나무플러스 · 보호종료아동 장학기금 마련 자선연주회", venue:"롯데콘서트홀", venueEn:"Lotte Concert Hall", cat:"orchestra", role:"", img:"IMG_3915", cv:1 },
+  { date:"2022-11-06", title:"한국교사오케스트라 제8회 정기연주회", en:"Korea Teachers Orchestra — 8th Regular Concert", sub:"", venue:"성남아트센터 콘서트홀", venueEn:"Seongnam Arts Center", cat:"orchestra", role:"", cv:1 },
+  { date:"2022-11-02", title:"코랄 TGY & TGY 심포니 오케스트라 10주년 기념 연주회", sub:"M.-A. Charpentier — Te Deum", venue:"영산아트홀", cat:"ensemble", role:"", img:"IMG_3906" },
+  { date:"2022-10-14", title:"부천필하모닉오케스트라 〈세계의 음악여행 — 미국과 영국〉", en:"Bucheon Philharmonic — “Musical Journey: USA & UK”", sub:"", venue:"부천시민회관 대공연장", venueEn:"Bucheon Citizens’ Hall", cat:"orchestra", role:"Guest percussion", cv:1 },
+  { date:"2022-09-13", title:"서울대학교 음악대학 가을콘서트", sub:"스승과 제자가 함께 전하는 화합의 메세지", venue:"예술의전당 콘서트홀", cat:"orchestra", role:"", img:"IMG_3846", school:1 },
+  { date:"2022-08-25", title:"서울윈드오케스트라 게임음악 콘서트", en:"Seoul Wind Orchestra — Game Music Concert", sub:"", venue:"청양문화예술회관 대공연장", venueEn:"Cheongyang Arts Center", cat:"orchestra", role:"", img:"IMG_3917", cv:1 },
+  { date:"2022-08-13", title:"SNU JIVE 홈커밍 공연", en:"SNU JIVE Homecoming Concert", sub:"", venue:"논현동 그루브", venueEn:"Groove, Nonhyeon", cat:"jazz", role:"", img:"IMG_3885", cv:1 },
+  { date:"2022-07-15", title:"부천필하모닉 BIFAN 개최기념 영화음악 콘서트 〈더 영화같은〉", en:"Bucheon Philharmonic — BIFAN Film Music Concert", sub:"부천필하모닉오케스트라", venue:"부천시민회관 대공연장", venueEn:"Bucheon Citizens’ Hall", cat:"orchestra", role:"Guest percussion", img:"IMG_3913", cv:1 },
+  { date:"2022-05-06", end:"2022-05-08", title:"2022 대한민국 오페라 페스티벌 — 오페레타 〈메리 위도우〉", en:"Korea Opera Festival 2022 — Operetta “The Merry Widow”", sub:"F. Lehár", venue:"예술의전당 오페라극장", venueEn:"Seoul Arts Center Opera House", cat:"opera", role:"", img:"IMG_0400", cv:1 },
+  { date:"2022-05-05", title:"Concert for Ukraine", sub:"#Stay with Ukraine #Peace for Ukraine", venue:"서울대학교 음악대학 49동 콘서트홀", cat:"ensemble", role:"", img:"IMG_3845" },
+  { date:"2022-04-08", title:"SNU Percussion Ensemble 정기연주회", en:"SNU Percussion Ensemble (SNUP) — Annual Concert", sub:"Burritt · Kotche · Snowden · Živković", venue:"서울대학교 73동 문화관 대강당", venueEn:"SNU Cultural Center", cat:"contemporary", role:"Percussion", img:"IMG_3872", cv:1 },
+  { date:"2022-01-10", title:"Korean Trombone Choir와 함께하는 신년음악회", en:"New Year Concert with Korean Trombone Choir", sub:"", venue:"광림아트센터 장천홀", venueEn:"Kwanglim Arts Center", cat:"ensemble", role:"", img:"IMG_0399", cv:1 },
+  // ── 2021 & earlier ───────────────────────────────────
+  { date:"2021-12-28", title:"SNU JIVE 제25회 겨울 정기공연", en:"SNU JIVE 25th Winter Concert", sub:"서울대학교 중앙 재즈동아리", venue:"서울대학교 문화관 중강당", venueEn:"SNU Cultural Center", cat:"jazz", role:"", img:"IMG_3886", cv:1 },
+  { date:"2021-11-29", title:"대관령음악제 〈4色 콘서트〉 in 삼척 — 하모니스트 박종성의 오케스트라 프로젝트", en:"“Four Colors Concert” in Samcheok — Harmonist Park Jongseong’s Orchestra Project", sub:"화합", venue:"삼척문화예술회관 대공연장", venueEn:"Samcheok Arts Center", cat:"orchestra", role:"", img:"IMG_3922", cv:1 },
+  { date:"2021-10-27", end:"2021-10-30", title:"제32회 서울대학교 음악대학 정기 오페라 — 오펜바흐 〈호프만의 이야기〉", sub:"J. Offenbach — Les Contes d’Hoffmann", venue:"서울대학교 문화관 대강당", cat:"opera", role:"", img:"IMG_3844", school:1 },
+  { date:"2021-01-30", title:"JIVE! — Sweet Jazz with Sweet Jive", sub:"Live-streaming on YouTube", venue:"Online", cat:"jazz", role:"", img:"IMG_3887" },
+  { date:"", year:"—", title:"자이브 제23회 정기공연 (12.29)", sub:"성수동 스피닝울프 & SNU JIVE", venue:"성수동 스피닝울프", cat:"jazz", role:"", img:"IMG_3888", check:1 },
+  { date:"", year:"—", title:"KALOS Creator of the Month — sideCHAIN", sub:"Jayson Chan and Chai Young", venue:"—", cat:"ensemble", role:"", img:"IMG_3892", check:1 },
+];
+
+WY.categories = [
+  { id:"all",          ko:"전체",               en:"All" },
+  { id:"orchestra",    ko:"오케스트라·윈드",     en:"Orchestra & Wind" },
+  { id:"jazz",         ko:"재즈·빅밴드",         en:"Jazz & Big Band" },
+  { id:"contemporary", ko:"타악·현대음악·독주",   en:"Percussion · New Music · Solo" },
+  { id:"opera",        ko:"오페라",             en:"Opera" },
+  { id:"ensemble",     ko:"합창·협업·페스티벌",   en:"Choir · Collab · Festival" },
+];
+
+/* Upcoming — every future-dated performance appears automatically. Extra undated items: */
+WY.upcomingExtra = [];
+
+/* ---------- Compositions & arrangements (audio players) ---------- */
+WY.compositions = [
+  { id:"kaida", kind:"comp", year:"2026", title:"Kaida", sub:"Composition — Wan Yoon",
+    inst:{ko:"편성 정보 업데이트 예정", en:"Instrumentation TBA"},
+    note:{ko:"작곡포럼 실황 녹음 (11.25)", en:"Live recording — Composition Forum (Nov 25)"},
+    audio:"assets/audio/kaida.mp3", peaks:"kaida", dur:298 },
+  { id:"opening", kind:"arr", year:"2023", title:"Opening", sub:"Philip Glass — arr. Wan Yoon",
+    inst:{ko:"타악기 4중주 편곡", en:"Arranged for percussion quartet"},
+    note:{ko:"SNU Percussion Ensemble 초연 · 라이브 실황", en:"Premiered by SNU Percussion Ensemble · live recording"},
+    audio:"assets/audio/opening-glass.mp3", peaks:"opening", dur:484, youtube:"jrXKsCUwBdE" },
+];
+
+/* ---------- Performed repertoire: own media ---------- */
+WY.recordings = [
+  { id:"zigzag", type:"video", title:"Zigzag for Speaking Percussionist", by:{ko:"작곡가 정보 업데이트 예정", en:"Composer TBA"},
+    note:{ko:"타악기 솔로 · STUDIO2021 작곡 연주회 · 서울대학교 콘서트홀 · 2026.07.06", en:"Percussion solo · STUDIO2021 Composition Concert · SNU Concert Hall · 6 Jul 2026"},
+    src:"assets/video/zigzag.mp4", poster:"assets/video/zigzag-poster.webp", dur:497 },
+  { id:"etude", type:"audio", title:"Etude in e minor", by:{ko:"Pius Cheung", en:"Pius Cheung"},
+    note:{ko:"마림바 솔로", en:"Marimba solo"}, src:"assets/audio/etude-e-minor.mp3", peaks:"etude", dur:229 },
+];
+
+/* ---------- YouTube — SNU Percussion (SNUP) channel, credits include Wan Yoon ---------- */
+WY.youtube = [
+  { id:"jrXKsCUwBdE", year:"2023", title:"Opening", by:"Philip Glass (arr. Wan Yoon)", note:"SNUP 2023 · Percussion quartet" },
+  { id:"9BUDJC-FKLI", year:"2023", title:"to wALk Or ruN in wEst harlem", by:"Andy Akiho", note:"SNUP 2023 · Ensemble" },
+  { id:"8d8s9OL2cnc", year:"2022", title:"O Grande Amor", by:"A. C. Jobim — Gary Burton version", note:"Solo" },
+  { id:"z5mbYGavJQM", year:"2022", title:"Hymn to Freedom", by:"Oscar Peterson (arr. Ed Saindon)", note:"Solo · SNUP 2022" },
+  { id:"SMM8izHac_c", year:"2022", title:"MAG7", by:"Michael Burritt", note:"SNUP 2022 · Septet" },
+  { id:"Kgg1Jt9-M80", year:"2022", title:"Uneven Souls", by:"Nebojša Jovan Živković", note:"SNUP 2022 · Quintet" },
+  { id:"hqFd9A1mK8o", year:"2022", title:"Wild Sound", by:"Glenn Kotche", note:"SNUP 2022 · Quartet" },
+  { id:"23gwx2E0UdM", year:"2022", title:"Van Gogh from Space", by:"Steven Snowden", note:"SNUP 2022 · Trio" },
+  { id:"8uTRjhe1-SM", year:"2020", title:"Verano Porteño", by:"A. Piazzolla (arr. Pius Cheung)", note:"Solo marimba" },
+];
+WY.youtubeChannel = "https://www.youtube.com/@snup1185/videos";
+
+/* Research & technology projects */
+WY.works = [
+  { id:"sonograph", year:"2026—", title:"Sonograph", tag:"Web Audio · DSP · Education",
+    ko:"수학 함수를 실시간으로 동기화된 그래프와 소리로 변환하는 브라우저 기반 인터랙티브 도구. 함수→오디오 4단계 매핑 모델, 오디오 안전(볼륨·클리핑) 설계, 7단계 학습 커리큘럼을 포함한 PRD v2.0을 직접 작성했다.",
+    en:"A browser-based tool that turns mathematical functions into synchronized graphs and sound — with a four-layer function-to-audio mapping model, audio-safety design and a seven-module curriculum (PRD v2.0).",
+    stack:["React 18","TypeScript","AudioWorklet","Supabase"], status:"In development", visual:"sono" },
+  { id:"gesture", year:"2026", title:"Hand → Sound", tag:"Interactive Audiovisual",
+    ko:"MediaPipe 손 추적을 TouchDesigner(TOP·CHOP·SOP)에서 받아 Ableton Live 파라미터를 제어하는 실시간 오디오비주얼 시스템. 엄지·검지의 거리 대신 두 손가락이 이루는 상대 회전각 atan2(Δy, Δx)를 제어 신호로 사용한다.",
+    en:"MediaPipe hand tracking into TouchDesigner, driving Ableton Live in real time. Instead of pinch distance, the relative rotation angle of thumb and index — atan2(Δy, Δx) — becomes the control signal.",
+    stack:["TouchDesigner","MediaPipe","Ableton Live","BlackHole 16ch"], status:"Ongoing", visual:"hand" },
+  { id:"max", year:"—", title:"Max/MSP Studies", tag:"Signal Processing · Interaction",
+    ko:"음악적 아이디어를 신호처리와 인터랙션으로 구현하는 Max/MSP 패치 연구. 작품 및 패치 아카이브 업데이트 예정.",
+    en:"Ongoing Max/MSP patches that implement musical ideas as signal processing and interaction. Patch archive coming soon.",
+    stack:["Max/MSP","MSP","Jitter"], status:"Update soon", visual:"max" },
+  { id:"resonance", year:"2026", title:"Resonance — this website", tag:"WebGL · Web Audio",
+    ko:"이 웹사이트 자체가 하나의 작업이다. 첫 화면은 클라드니(Chladni) 판의 진동 모드를 입자로 시뮬레이션하고, Sound Lab의 비브라폰은 실제 음판의 배음비(1:4:10)를 이용한 모달 합성으로 소리를 만든다.",
+    en:"The site itself is a piece: the landing plate simulates Chladni vibration modes with sand-like particles, and the Sound Lab vibraphone is built from modal synthesis using real bar partial ratios (1 : 4 : 10).",
+    stack:["Canvas","WebGL","Web Audio API"], status:"Live", visual:"chladni" },
+];
+
+WY.interests = [
+  { en:"Audio Signal Processing (DSP)", ko:"오디오 신호처리 (DSP)" },
+  { en:"Acoustics", ko:"음향학" },
+  { en:"Music AI — analysis & generation of audio · MIDI · score", ko:"음악 AI — 오디오·MIDI·악보 분석과 생성" },
+  { en:"Spatial & Immersive Audio", ko:"공간 음향 · 이머시브 오디오" },
+  { en:"Interactive Music Systems", ko:"인터랙티브 음악 시스템" },
+  { en:"Audio Software & Hardware", ko:"오디오 소프트웨어 · 하드웨어 개발" },
+  { en:"Game Audio & Sound Design", ko:"게임 오디오 · 사운드 디자인" },
+];
+
+WY.awards = [
+  { year:"2019", ko:"Southern California Marimba (SCM) International Artist Competition, Scholastic Solo 부문 1위", en:"1st Prize, Scholastic Solo — Southern California Marimba International Artist Competition (USA)" },
+  { year:"", ko:"우현 콩쿠르 1위", en:"1st Prize, Woohyun Concours" },
+  { year:"", ko:"계원예술고등학교 콩쿠르 1위", en:"1st Prize, Kaywon Arts High School Concours" },
+  { year:"", ko:"삼육대학교 콩쿠르 2위", en:"2nd Prize, Sahmyook University Concours" },
+  { year:"", ko:"서울대학교 관악콩쿠르 3위 (1·2위 없음)", en:"3rd Prize (no 1st or 2nd awarded), SNU Wind & Percussion Concours" },
+  { year:"", ko:"경기도의회 표창 — 지역 예술활동 및 지역 문화발전 공로", en:"Commendation, Gyeonggi Provincial Council — for contributions to regional arts and culture" },
+];
+
+/* CV-only blocks */
+WY.cv = {
+  highlights:[
+    { ko:"부천필하모닉오케스트라 객원 연주", en:"Guest percussionist, Bucheon Philharmonic Orchestra" },
+    { ko:"프라임필하모닉오케스트라 객원 연주", en:"Guest percussionist, Prime Philharmonic Orchestra" },
+    { ko:"홍콩 HYPERSONIC FEST 연주 (2023), sideCHAIN & FRIENDS 홍콩 공연 (2025)", en:"Performed at HYPERSONIC FEST, Hong Kong (2023) and sideCHAIN & FRIENDS, Hong Kong (2025)" },
+    { ko:"서울대학교 중앙재즈동아리 JIVE Big Band 편곡 및 지휘", en:"Arranger & conductor, SNU JIVE Big Band" },
+    { ko:"Yoon Wan Quartet 리더 (비브라폰), 다수 재즈 긱 활동 (비브라폰·드럼)", en:"Leader of the Yoon Wan Quartet (vibraphone); extensive jazz gigs on vibraphone and drums" },
+    { ko:"J’s Wing 앨범 발매 참여", en:"Album release — J’s Wing" },
+    { ko:"오케스트라 및 오페라, 윈드앙상블, 현대음악, 작곡발표 등 다수 연주", en:"Numerous orchestra, opera, wind ensemble, contemporary music and composition-premiere performances" },
+  ],
+  activities:[
+    { year:"2021", ko:"서울대학교 × 시흥시 음악멘토링 사업 멘토 (3월–12월)", en:"Mentor, SNU × Siheung City Music Mentoring Program (Mar–Dec)" },
+    { year:"2024", ko:"서울대학교 방송 SUB 〈내가 미치도록 사랑한 취미〉 출연", en:"Featured on SNU Broadcasting (SUB)" },
+  ],
+  credentials:[
+    { ko:"Avid Pro Tools Specialist 공인 자격", en:"Avid Pro Tools Specialist (certified)" },
+    { ko:"예술인 활동증명 (한국예술인복지재단)", en:"Certified professional artist, Korean Artists Welfare Foundation" },
+  ],
+  coursework:{ ko:"음악 프로덕션 & 엔지니어링, 음악 프로덕션, 멀티미디어 음악, 음향학, 전자음악, Max/MSP · 오디오 아카데미 6개월 이상 수강 · Dolby Atmos 이론 독학",
+               en:"Music Production & Engineering, Music Production, Multimedia Music, Acoustics, Electronic Music, Max/MSP · 6+ months at an audio academy · self-study of Dolby Atmos theory" },
+  skills:"Pro Tools · Ableton Live · Max/MSP · TouchDesigner · MediaPipe · Dorico · Web Audio / JavaScript",
+};
+
+WY.gallery = [
+  "7090775","IMG_1509","IMG_6674","IMG_3426","IMG_3379","IMG_8643","IMG_3650","IMG_2662",
+  "IMG_7815","IMG_0909","IMG_3384","IMG_1515","IMG_2902","IMG_3760","IMG_6685","bigband-talkv",
+  "IMG_3617","IMG_1491","IMG_5676","IMG_0181","scm-2019","IMG_3403","IMG_8648","IMG_3733"
+];
+
+WY.contact = {
+  email: "best0.yoon@gmail.com",
+  instagram: [ { handle:"@best0yoon", url:"https://www.instagram.com/best0yoon/" },
+               { handle:"@0_vibes0", url:"https://www.instagram.com/0_vibes0/" } ],
+  youtube: "https://www.youtube.com/@snup1185/videos",
+  cv: "cv.html",
+};
