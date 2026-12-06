@@ -13,7 +13,7 @@
 
   const C=WY.contact;
   $("#contact").innerHTML=[
-    `<li><a href="mailto:${esc(C.email)}">${esc(C.email)}</a></li>`,
+    ...(C.emails||[C.email]).map(e=>`<li><a href="mailto:${esc(e)}">${esc(e)}</a></li>`),
     ...(C.instagram||[]).map(i=>`<li><a href="${esc(i.url)}">Instagram ${esc(i.handle)}</a></li>`),
     `<li><span class="ko">서울, 대한민국</span><span class="en">Seoul, Korea</span></li>`
   ].join("");

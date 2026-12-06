@@ -29,7 +29,7 @@ WY.performances = [
   // ── 2025 ─────────────────────────────────────────────
   { date:"2025-12-03", title:"코리아합창페스티벌", en:"Korea Choral Festival", sub:"", venue:"부천아트센터", venueEn:"Bucheon Arts Center", cat:"ensemble", role:"", cv:1 },
   { date:"2025-11-15", title:"Yoon Wan Quartet — Live Stage", en:"Yoon Wan Quartet — Live", sub:"윤완 Vib. · 서한결 Pf. · 이예녹 Bs. · 유한결 Dr.", venue:"역삼 블루밍", venueEn:"Blueming, Yeoksam", cat:"jazz", role:"Leader · Vibraphone", img:"yoonwan-quartet", cv:1 },
-  { date:"2025-09-01", title:"sideCHAIN & FRIENDS 홍콩 공연", en:"sideCHAIN & FRIENDS — Hong Kong", sub:"Hong Kong", venue:"Fountain de Chopin, Hong Kong", venueEn:"Fountain de Chopin, Hong Kong", cat:"ensemble", role:"", cv:1 },
+  { date:"2025-09-01", title:"sideCHAIN & FRIENDS 홍콩 공연", en:"sideCHAIN & FRIENDS — Hong Kong", sub:"Hong Kong", venue:"Fountain de Chopin, Hong Kong", venueEn:"Fountain de Chopin, Hong Kong", cat:"ensemble", role:"", img:"IMG_3892", cv:1 },
   { date:"2025-08-16", title:"하남지역오케스트라 연합 초청공연", en:"Hanam Regional Orchestras — Joint Invitational Concert", sub:"", venue:"하남문화예술회관 대극장", venueEn:"Hanam Arts Center", cat:"orchestra", role:"", cv:1 },
   { date:"2025-08-16", title:"하남 버스킹 공연", en:"Hanam Busking Concert", sub:"Outdoor", venue:"하남 미사호수공원 야외 원형무대", venueEn:"Misa Lake Park, Hanam", cat:"ensemble", role:"", cv:1 },
   { date:"2025-08-08", title:"도봉청소년오케스트라 정기연주회", en:"Dobong Youth Orchestra — Regular Concert", sub:"", venue:"도봉구민회관 하모니홀", venueEn:"Dobong-gu Community Hall", cat:"orchestra", role:"", cv:1 },
@@ -119,8 +119,6 @@ WY.performances = [
   { date:"2021-11-29", title:"대관령음악제 〈4色 콘서트〉 in 삼척 — 하모니스트 박종성의 오케스트라 프로젝트", en:"“Four Colors Concert” in Samcheok — Harmonist Park Jongseong’s Orchestra Project", sub:"화합", venue:"삼척문화예술회관 대공연장", venueEn:"Samcheok Arts Center", cat:"orchestra", role:"", img:"IMG_3922", cv:1 },
   { date:"2021-10-27", end:"2021-10-30", title:"제32회 서울대학교 음악대학 정기 오페라 — 오펜바흐 〈호프만의 이야기〉", sub:"J. Offenbach — Les Contes d’Hoffmann", venue:"서울대학교 문화관 대강당", cat:"opera", role:"", img:"IMG_3844", school:1 },
   { date:"2021-01-30", title:"JIVE! — Sweet Jazz with Sweet Jive", sub:"Live-streaming on YouTube", venue:"Online", cat:"jazz", role:"", img:"IMG_3887" },
-  { date:"", year:"—", title:"자이브 제23회 정기공연 (12.29)", sub:"성수동 스피닝울프 & SNU JIVE", venue:"성수동 스피닝울프", cat:"jazz", role:"", img:"IMG_3888", check:1 },
-  { date:"", year:"—", title:"KALOS Creator of the Month — sideCHAIN", sub:"Jayson Chan and Chai Young", venue:"—", cat:"ensemble", role:"", img:"IMG_3892", check:1 },
 ];
 
 WY.categories = [
@@ -137,8 +135,8 @@ WY.upcomingExtra = [];
 
 /* ---------- Compositions & arrangements (audio players) ---------- */
 WY.compositions = [
-  { id:"kaida", kind:"comp", year:"2026", title:"Kaida", sub:"Composition — Wan Yoon",
-    inst:{ko:"편성 정보 업데이트 예정", en:"Instrumentation TBA"},
+  { id:"kaida", kind:"comp", year:"2025", title:"Kaida", sub:"Composition — Wan Yoon",
+    inst:{ko:"타블라 · 일렉트릭 기타 · 바이올린 · 플루트 4중주", en:"Quartet for tabla, electric guitar, violin and flute"},
     note:{ko:"작곡포럼 실황 녹음 (11.25)", en:"Live recording — Composition Forum (Nov 25)"},
     audio:"assets/audio/kaida.mp3", peaks:"kaida", dur:298 },
   { id:"opening", kind:"arr", year:"2023", title:"Opening", sub:"Philip Glass — arr. Wan Yoon",
@@ -203,7 +201,7 @@ WY.awards = [
   { year:"", ko:"삼육대학교 콩쿠르 2위", en:"2nd Prize, Sahmyook University Concours" },
   { year:"", ko:"서울대학교 관악콩쿠르 3위 (1·2위 없음)", en:"3rd Prize (no 1st or 2nd awarded), SNU Wind & Percussion Concours" },
   { year:"", ko:"서울대학교 성적 우수 장학생", en:"Academic Excellence Scholarship, Seoul National University" },
-  { year:"", ko:"경기도의회 표창 — 지역 예술활동 및 지역 문화발전 공로", en:"Commendation, Gyeonggi Provincial Council — for contributions to regional arts and culture" },
+  { year:"2024", ko:"경기도의회 표창 — 지역 예술활동 및 지역 문화발전 공로", en:"Commendation, Gyeonggi Provincial Council — for contributions to regional arts and culture" },
 ];
 
 /* CV-only blocks */
@@ -224,30 +222,35 @@ WY.cv = {
     { year:"2024", ko:"서울대학교 중앙동아리 SCSC 활동 (2학기)", en:"Member, SCSC — SNU central club (Fall 2024)" },
   ],
   training:[
+    { year:"2026", ko:"서울대학교 AI 교육 과정 프로그램 (4기) 수료 — 서울대학교 인문대학 인문정보연구소 (05.16)", en:"SNU AI Education Program (4th cohort), Institute for Humanities Information, College of Humanities, SNU — completed 16 May" },
     { year:"2026", ko:"여의도 미디어아트랩 TouchDesigner 입문 및 센서 과정 (인터랙션·심화) 워크숍", en:"TouchDesigner intro & sensor courses (interaction, advanced), Yeouido Media Art Lab" },
     { year:"2026", ko:"〈Workshop #028 Max to TD, TD to Max — 인터랙션 연구 및 실험〉 워크숍 (02.08)", en:"Workshop #028 “Max to TD, TD to Max — interaction research & experiments” (8 Feb)" },
+    { year:"2025", ko:"2025 콘텐츠 스텝업 — 몰입형 사운드 아카데미: 공간음향 전문가 과정 수료 (한국콘텐츠진흥원 주관 · AUDIOGUY, 07.07–08.25)", en:"Content Step-Up 2025 — Immersive Sound Academy: Spatial Audio Specialist Course, Korea Creative Content Agency × AUDIOGUY (7 Jul–25 Aug)" },
     { year:"2025", ko:"레코드팩토리 사운드디자이너 코스 수료 (180시간, 05.30)", en:"Sound Designer Course (180 hrs), Record Factory — completed 30 May" },
-    { year:"2025", ko:"2025 KOBA 세미나 (한국음향예술인협회 주관, 05.22) — AI 시대 사운드 디자인의 창의성, 라이브 콘텐츠 믹스 테크닉, 밴드 사운드 메이킹, 대중음악 믹싱의 명료도·공간감·레벨", en:"KOBA 2025 seminars, Korea Sound Artists Association (22 May) — creativity in sound design in the AI era, live-content mixing, band sound-making, clarity, space and level in pop mixing" },
-    { year:"2025", ko:"서울대학교 융합과학기술대학원 음악오디오연구실(MARG) 인턴 (01.01–02.28)", en:"Intern, Music & Audio Research Group (MARG), Graduate School of Convergence Science and Technology, SNU (Jan–Feb)" },
-    { year:"", ko:"창업런치콘서트 세미나 참석", en:"Startup Lunch Concert seminar" },
+    { year:"2025", ko:"2025 KOBA 세미나 수료 (한국음향예술인협회 주관, 05.22) — AI 시대 사운드 디자인의 창의성, 라이브 콘텐츠 믹스 테크닉, 밴드 사운드 메이킹, 대중음악 믹싱의 명료도·공간감·레벨", en:"KOBA 2025 seminars, Korea Association of Sound Artists (22 May) — creativity in sound design in the AI era, live-content mixing, band sound-making, clarity, space and level in pop mixing" },
+    { year:"2025", ko:"서울대학교 융합과학기술대학원 음악오디오연구실(MARG) 인턴 — 2024학년도 동계 융합연구프로그램 수료 (2025.01.02–02.28)", en:"Intern, Music & Audio Research Group (MARG), Graduate School of Convergence Science and Technology, SNU — Winter Convergence Research Program (2 Jan–28 Feb 2025)" },
+    { year:"2024", ko:"창업런치콘서트 세미나 참석", en:"Startup Lunch Concert seminar" },
   ],
+
   credentials:[
     { ko:"Avid Pro Tools Specialist 공인 자격", en:"Avid Pro Tools Specialist (certified)" },
     { ko:"예술인 활동증명 (한국예술인복지재단)", en:"Certified professional artist, Korean Artists Welfare Foundation" },
   ],
-  coursework:{ ko:"음악 프로덕션 & 엔지니어링, 음악 프로덕션, 멀티미디어 음악, 음향학, 전자음악, Max/MSP · 레코드팩토리 사운드디자이너 코스(180시간) 수료 · Dolby Atmos 이론 독학",
-               en:"Music Production & Engineering, Music Production, Multimedia Music, Acoustics, Electronic Music, Max/MSP · Sound Designer Course (180 hrs), Record Factory · self-study of Dolby Atmos theory" },
+  coursework:{ ko:"음악 프로덕션 & 엔지니어링, 음악 프로덕션, 멀티미디어 음악, 음향학, 전자음악, Max/MSP · 레코드팩토리 사운드디자이너 코스(180시간) 수료 · Dolby Atmos 이론 공부",
+               en:"Music Production & Engineering, Music Production, Multimedia Music, Acoustics, Electronic Music, Max/MSP · Sound Designer Course (180 hrs), Record Factory · study of Dolby Atmos theory" },
   skills:"Pro Tools · Ableton Live · Max/MSP · TouchDesigner · MediaPipe · Dorico · Web Audio / JavaScript",
 };
 
 WY.gallery = [
   "7090775","IMG_1509","IMG_6674","IMG_3426","IMG_3379","IMG_8643","IMG_3650","IMG_2662",
   "IMG_7815","IMG_0909","IMG_3384","IMG_1515","IMG_2902","IMG_3760","IMG_6685","bigband-talkv",
-  "IMG_3617","IMG_1491","IMG_5676","IMG_0181","scm-2019","IMG_3403","IMG_8648","IMG_3733"
+  "IMG_3617","IMG_1491","IMG_5676","IMG_0181","scm-2019","IMG_3403","IMG_8648","IMG_3733",
+  "7090568","IMG_0064","IMG_0904","IMG_0906","IMG_0908","IMG_0910","IMG_1451","IMG_1484","IMG_1492","IMG_1512","IMG_1516","IMG_1929","IMG_1934","IMG_2075","IMG_2910","IMG_3255","IMG_3261","IMG_3268","IMG_3271","IMG_3380","IMG_3381","IMG_3382","IMG_3385","IMG_3387","IMG_3620","IMG_3624","IMG_3648","IMG_3651","IMG_3757","IMG_3758","IMG_3759","IMG_4478","IMG_5012","IMG_5252","IMG_5312","IMG_5313","IMG_5671","IMG_5677","IMG_7135","IMG_7136","IMG_7137","IMG_7138","IMG_7819","IMG_8639","IMG_8640","IMG_8641","IMG_8644","IMG_8645","blueming-yoonwan-quartet"
 ];
 
 WY.contact = {
   email: "best0.yoon@gmail.com",
+  emails: ["best0.yoon@gmail.com", "best0@snu.ac.kr"],
   instagram: [ { handle:"@best0yoon", url:"https://www.instagram.com/best0yoon/" },
                { handle:"@0_vibes0", url:"https://www.instagram.com/0_vibes0/" } ],
   youtube: [ { label:"YouTube — SNUP", url:"https://www.youtube.com/@snup1185/videos" },

@@ -204,7 +204,8 @@
 
   /* ---------- contact ---------- */
   const C=WY.contact, tba=`<span class="t"><span class="ko">업데이트 예정</span><span class="en">Coming soon</span></span>`;
-  $("#cEmail").innerHTML=C.email?`<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`:tba;
+  const ems=C.emails||(C.email?[C.email]:[]);
+  $("#cEmail").innerHTML=ems.length?ems.map(e=>`<a href="mailto:${esc(e)}">${esc(e)}</a>`).join("<br>"):tba;
   $("#cCv").innerHTML=C.cv?`<a href="${esc(C.cv)}">CV — <span class="ko">보기·PDF</span><span class="en">view · PDF</span> ↗</a>`:tba;
   const soc=[...(C.instagram||[]).map(i=>`<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.handle)} ↗</a>`), ...(C.youtube||[]).map(y=>`<a href="${esc(y.url)}" target="_blank" rel="noopener">${esc(y.label)} ↗</a>`)].filter(Boolean);
   $("#cSocial").innerHTML=soc.length?soc.join("<br>"):tba;
