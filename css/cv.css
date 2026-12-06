@@ -60,4 +60,9 @@ small.inl{display:inline}
   .paper{max-width:none;margin:0;padding:0;box-shadow:none;background:#fff}
   .s{padding:12px 0}
   a{text-decoration:none}
+  .s{padding:10px 0}
+  .yr li{padding:1.5px 0}
+  .it,.cols li,.yr li{break-inside:avoid}
+  .s h2{break-after:avoid}
+  .ft{margin-top:12px;break-before:avoid}
 }
