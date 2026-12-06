@@ -263,3 +263,21 @@ WY.contact = {
              { label:"YouTube — SNU JIVE", url:"https://www.youtube.com/@snujive1842" } ],
   cv: "cv.html",
 };
+
+/* ---------- line-break polish (shared by site + CV) ----------
+   Glues brackets, middle dots, slashes and hyphens to the word they belong to
+   (U+2060 word joiner), so "회장(2023)을" or "180-hour" never split across lines. */
+WY.fixBreaks = function(root){
+  const WJ="⁠", skip=/^(SCRIPT|STYLE|TEXTAREA|CODE|PRE)$/;
+  const tw=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>skip.test(n.parentNode.nodeName)?2:1});
+  const nodes=[]; let n; while(n=tw.nextNode()) nodes.push(n);
+  nodes.forEach(n=>{ let t=n.nodeValue, o=t;
+    if(!/\S/.test(t)) return;
+    t=t.replace(/([^\s⁠])([(\[〈《「『“"'])/g,"$1"+WJ+"$2")      // word(…  word〈…
+       .replace(/([)\]〉》」』”"'])([^\s⁠.,;:!?])/g,"$1"+WJ+"$2")  // …)을  …〉와
+       .replace(/([^\s])([·\/–-])(?=[^\s])/g,"$1"+WJ+"$2"+WJ)          // 편곡·지휘  180-hour  Jan–28
+       .replace(/^([.,;:!?)\]〉》」』”])/,WJ+"$1")
+       .replace(/ ([·•|]) /g,"\u00a0$1 ")                                 // separator dot stays at line end
+       .replace(/\b(Hong|Big|Pro|Ableton|Dolby|Wan|Yoon|Sound|Music &|SNU) (Kong|Band|Tools|Live|Atmos|Yoon|Wan|Lab|Audio|JIVE)\b/g,"$1\u00a0$2"); // keep names together                       // keep leading punctuation on previous line
+    if(t!==o) n.nodeValue=t; });
+};

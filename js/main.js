@@ -218,6 +218,7 @@
   ["cEmail","cCv","cSocial"].forEach(id=>$("#"+id).classList.remove("tba"));
   $("#yr").textContent=new Date().getFullYear();
 
+  WY.fixBreaks && WY.fixBreaks(document.body);
   observeReveals();
   document.addEventListener("wy:lang",()=>{ /* re-render bits that use L() */ });
 })();

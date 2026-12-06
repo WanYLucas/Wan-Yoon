@@ -67,3 +67,11 @@ small.inl{display:inline}
   .s h2{break-after:avoid}
   .ft{margin-top:6px;break-before:avoid}
 }
+
+/* line breaking: keep Korean words whole, avoid orphans, balance headings */
+html{word-break:keep-all;overflow-wrap:break-word;hyphens:manual}
+p,li,dd,dt,small,figcaption,blockquote{text-wrap:pretty}
+h1,h2,h3,h4{text-wrap:balance}
+a[href^="mailto:"]{overflow-wrap:anywhere}
+.nw{white-space:nowrap}
+.card__meta .t,.card__meta .v,.upc__t,.proj h3,.cmp h3,.yr li .t,.it>div,.row,.awards li div,#training li div,.hero__lede p,.about__big{text-wrap:balance}

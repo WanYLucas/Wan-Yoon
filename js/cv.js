@@ -14,7 +14,7 @@
   const C=WY.contact;
   $("#contact").innerHTML=[
     ...(C.emails||[C.email]).map(e=>`<li><a href="mailto:${esc(e)}">${esc(e)}</a></li>`),
-    ...(C.instagram||[]).map(i=>`<li><a href="${esc(i.url)}">Instagram ${esc(i.handle)}</a></li>`),
+    ...(C.instagram||[]).map((i,k)=>`<li>${k===0?"Instagram ":""}<a href="${esc(i.url)}">${esc(i.handle)}</a></li>`),
     `<li><span class="ko">서울, 대한민국</span><span class="en">Seoul, Korea</span></li>`
   ].join("");
 
@@ -46,5 +46,6 @@
     `<div class="it"><span class="y">${B("수강","Study")}</span><div>${B(WY.cv.coursework.ko,WY.cv.coursework.en)}</div></div>`+
     `<div class="it"><span class="y">${B("도구","Tools")}</span><div>${esc(WY.cv.skills)}</div></div>`+
     `<div class="it"><span class="y">${B("연구","R&D")}</span><div>${WY.works.filter(w=>w.id!=="resonance").map(w=>`<b>${esc(w.title)}</b> <small class="inl">(${esc(w.stack.join(", "))})</small>`).join(" · ")}</div></div>`;
+  WY.fixBreaks && WY.fixBreaks(document.body);
   $("#upd").innerHTML=B("최종 업데이트 ","Last updated ")+new Date().toISOString().slice(0,7).replace("-",".");
 })();
