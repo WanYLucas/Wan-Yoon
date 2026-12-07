@@ -242,8 +242,8 @@ WY.cv = {
     { ko:"Avid Pro Tools Specialist 공인 자격", en:"Avid Pro Tools Specialist (certified)" },
     { ko:"예술인 활동증명 (한국예술인복지재단)", en:"Certified professional artist, Korean Artists Welfare Foundation" },
   ],
-  coursework:{ ko:"음악 프로덕션 & 엔지니어링, 음악 프로덕션, 멀티미디어 음악, 음향학, 전자음악, Max/MSP 관련 과목 이수 · Dolby Atmos 이론 공부",
-               en:"Music Production & Engineering, Music Production, Multimedia Music, Acoustics, Electronic Music, Max/MSP · study of Dolby Atmos theory" },
+  coursework:{ ko:"음악 프로덕션 & 엔지니어링, 음악 프로덕션, 멀티미디어 음악, 음향학, 전자음악, Max/MSP 관련 과목 이수 · Dolby Atmos 믹싱 이론 학습",
+               en:"Music Production & Engineering, Music Production, Multimedia Music, Acoustics, Electronic Music, Max/MSP · self-study in Dolby Atmos mixing" },
   skills:"Pro Tools · Ableton Live · Max/MSP · TouchDesigner · Dorico · Dolby Atmos",
 };
 
@@ -259,8 +259,6 @@ WY.contact = {
   emails: ["best0.yoon@gmail.com", "best0@snu.ac.kr"],
   instagram: [ { handle:"@best0yoon", url:"https://www.instagram.com/best0yoon/" },
                { handle:"@0_vibes0", url:"https://www.instagram.com/0_vibes0/" } ],
-  youtube: [ { label:"YouTube — SNUP", url:"https://www.youtube.com/@snup1185/videos" },
-             { label:"YouTube — SNU JIVE", url:"https://www.youtube.com/@snujive1842" } ],
   cv: "cv.html",
 };
 

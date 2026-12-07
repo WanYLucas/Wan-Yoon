@@ -57,9 +57,16 @@
 
   /* ---------- split headings + reveals ---------- */
   $$(".split").forEach(h=>{
-    const walk=n=>{ [...n.childNodes].forEach(c=>{ if(c.nodeType===3){ const f=document.createDocumentFragment(); [...c.textContent].forEach((ch,i)=>{ const s=document.createElement("span"); s.className="ch"; s.textContent=ch===" "?" ":ch; f.appendChild(s); }); c.replaceWith(f); } else walk(c); }); };
+    // letters animate one by one, but each word (and "작곡·" / "편곡") stays on one line;
+    // the middle dot gets its own class so it reads as a separator, not part of a letter
+    const walk=n=>{ [...n.childNodes].forEach(c=>{ if(c.nodeType===3){ const f=document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(tok=>{ if(!tok) return; if(/^\s+$/.test(tok)){ f.appendChild(document.createTextNode(" ")); return; }
+          tok.split(/(?<=·)/).forEach(part=>{ const w=document.createElement("span"); w.className="wd";
+            [...part].forEach(ch=>{ const s=document.createElement("span"); s.className=ch==="·"?"ch sep":"ch"; s.textContent=ch; if(ch==="·") s.setAttribute("aria-hidden","true"); w.appendChild(s); });
+            f.appendChild(w); }); });
+        c.replaceWith(f); } else walk(c); }); };
     walk(h);
-    [h.querySelectorAll(".ko .ch"),h.querySelectorAll(".en .ch"),h.querySelectorAll(":scope > .ch")].forEach(g=>g.forEach((c,i)=>c.style.setProperty("--i",i)));
+    [h.querySelectorAll(".ko .ch"),h.querySelectorAll(".en .ch"),h.querySelectorAll(":scope > .wd .ch")].forEach(g=>g.forEach((c,i)=>c.style.setProperty("--i",i)));
   });
   const rio=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); rio.unobserve(en.target);} }),{threshold:.12});
   const observeReveals=()=>$$(".reveal:not(.in), .sec__head:not(.in)").forEach(el=>rio.observe(el));
@@ -129,9 +136,14 @@
     });
   });
   wall.innerHTML=wallHTML; idx.innerHTML=idxHTML;
+  const perfBar=$(".perf__bar");
   function filter(){
+    // batch all class changes in one pass, then one layout; keep the list top in view
     $$("#wall .card, #index .row").forEach(el=>el.classList.toggle("is-hide", cat!=="all" && el.dataset.cat!==cat));
-    $$("#wall .yr").forEach(y=>{ let n=y.nextElementSibling, any=false; while(n && !n.classList.contains("yr")){ if(!n.classList.contains("is-hide")) any=true; n=n.nextElementSibling; } y.style.display=any?"":"none"; });
+    $$("#wall .yr").forEach(y=>{ let n=y.nextElementSibling, any=false; while(n && !n.classList.contains("yr")){ if(!n.classList.contains("is-hide")) any=true; n=n.nextElementSibling; } y.classList.toggle("is-hide",!any); });
+    const list=wall.hidden?idx:wall, top=list.getBoundingClientRect().top, off=(perfBar.getBoundingClientRect().height||0)+(innerWidth>760?80:20);
+    if (top<off) window.scrollTo(0, scrollY+top-off);
+    if (!reduce){ list.classList.remove("swap"); void list.offsetWidth; list.classList.add("swap"); }
   }
   $$(".views button").forEach(b=>b.onclick=()=>{ $$(".views button").forEach(x=>x.classList.toggle("on",x===b)); const w=b.dataset.view==="wall"; wall.hidden=!w; idx.hidden=w; });
 
