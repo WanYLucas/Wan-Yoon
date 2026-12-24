@@ -98,6 +98,7 @@ WY.performances = [
   { date:"2023-08-19", title:"SUMMER WIND with 김솔다니엘", en:"SUMMER WIND with Daniel Sol Kim", sub:"R. Strauss · A. Dvořák · F. Gulda — 엔하모니필하모닉오케스트라", venue:"구로아트밸리 예술극장", venueEn:"Guro Art Valley Theater", cat:"orchestra", role:"", img:"summer-wind-2023", cv:1 },
   { date:"2023-07-24", title:"Jayson Chan 기획공연 〈자아상〉", sub:"陳曉智", venue:"홍대 벨로주", cat:"ensemble", role:"", img:"IMG_2602" },
   { date:"2023-06-14", title:"SNU Symphony Orchestra — Beethoven Symphony", sub:"No. 2, Op. 36 · No. 5, Op. 67", venue:"서울대학교 문화관 대강당", cat:"orchestra", role:"", img:"IMG_3851", school:1 },
+  { date:"2023-06-09", time:"19:00", title:"ENHARMONY 실내악 시리즈 III — Claude Bolling", en:"ENHARMONY Chamber Music Series III — Claude Bolling", sub:"Sonata for Two Pianists No. 1 · Suite for Flute No. 1", venue:"서울대학교 49동 콘서트홀", venueEn:"SNU Concert Hall (Bldg. 49)", cat:"jazz", role:"Percussion", img:"bolling-2023", pages:["bolling-2023-p2"], cv:1 },
   { date:"2023-05-31", title:"SNU Symphony Orchestra", sub:"J. Strauss Jr. · J. Sibelius · P. I. Tchaikovsky", venue:"서울대학교 문화관 대강당", cat:"orchestra", role:"", img:"IMG_3848", school:1 },
   { date:"2023-05-30", title:"SNU Wind Ensemble — Strauss & Mozart", sub:"2023 Spring SNU Wind Ensemble Concert", venue:"서울대학교 73동 문화관 대강당", cat:"orchestra", role:"", img:"IMG_3850", school:1 },
   { date:"2023-05-26", title:"SNU Symphonic Band Concert", sub:"Weill · Rautavaara · Hindemith", venue:"서울대학교 73동 문화관 대강당", cat:"orchestra", role:"", img:"IMG_3849", school:1 },
