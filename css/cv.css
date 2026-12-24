@@ -60,8 +60,8 @@ small.inl{display:inline}
   .paper{max-width:none;margin:0;padding:0;box-shadow:none;background:#fff}
   .s{padding:12px 0}
   a{text-decoration:none}
-  .s{padding:8px 0}
-  .yr li{padding:1px 0;line-height:1.4}
+  .s{padding:7px 0}
+  .yr li{padding:.3px 0;line-height:1.38}
   .yr{padding:4px 0}
   .it,.cols li,.yr li{break-inside:avoid}
   .s h2{break-after:avoid}

@@ -15,12 +15,13 @@
     .sort((a,b)=>(a[0]*a[0]+a[1]*a[1])-(b[0]*b[0]+b[1]*b[1]));
   const PITCH = [50,52,53,55,57,59,60,62,64,65,67,69,71,72,74,76];
 
-  let W=0,H=0,dpr=1,S=1,ox=0,oy=0,img,bg,N=0,px,py,vx,vy;
+  let lastW=0,lastH=0,W=0,H=0,dpr=1,S=1,ox=0,oy=0,img,bg,N=0,px,py,vx,vy;
   let cur=[1,2], prev=[1,2], blend=1, energy=.6, running=false, visible=true, last=0, idleT=0;
   const rings=[]; const mouse={x:-1e4,y:-1e4,down:false,px:0,py:0,on:false};
 
   function resize(){
-    const r = cv.getBoundingClientRect();
+    const r = cv.getBoundingClientRect(); if (r.width<2) return;   // hidden page
+    if (img && r.width===lastW && r.height===lastH) return; lastW=r.width; lastH=r.height;
     dpr = Math.min(window.devicePixelRatio||1, coarse?1.5:1.6);
     W = Math.max(2, Math.floor(r.width*dpr)); H = Math.max(2, Math.floor(r.height*dpr));
     cv.width=W; cv.height=H;
@@ -75,6 +76,7 @@
   function settle(n){ const e0=energy; energy=.1; for(let s=0;s<n;s++) step(1); energy=e0; }
 
   function draw(){
+    if (!img) return;
     const d = img.data; d.set(bg);
     const k=1/S;
     for (let i=0;i<N;i++){
@@ -142,7 +144,7 @@
   // run only while visible
   new IntersectionObserver(es=>{ visible=es[0].isIntersecting; visible&&!document.hidden?start():stop(); },{threshold:0}).observe(cv);
   document.addEventListener("visibilitychange", ()=>{ document.hidden?stop():(visible&&start()); });
-  let rz; window.addEventListener("resize", ()=>{ clearTimeout(rz); rz=setTimeout(resize,150); });
+  let rz; new ResizeObserver(()=>{ if(!img){ resize(); return; } clearTimeout(rz); rz=setTimeout(resize,150); }).observe(cv);
 
   resize();
   setMode(5+Math.floor(Math.random()*6),null,false);

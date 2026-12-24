@@ -2,7 +2,8 @@
 <html lang="ko" data-lang="ko">
 <head>
 <meta charset="utf-8">
-<script>(function(){var V="20261207n";try{fetch("version.txt?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&!sessionStorage.getItem("wy-r"+t)){sessionStorage.setItem("wy-r"+t,"1");location.replace(location.pathname+"?v="+t+location.hash);}}).catch(function(){});}catch(e){}})();</script>
+<script>(function(){var V="20261225a";try{fetch("version.txt?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&!sessionStorage.getItem("wy-r"+t)){sessionStorage.setItem("wy-r"+t,"1");location.replace(location.pathname+"?v="+t+location.hash);}}).catch(function(){});}catch(e){}})();</script>
+<script>document.documentElement.classList.add("js");if(location.hash.length>1)document.documentElement.classList.add("deep")</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wan-Yoon | 윤완 — Percussionist · Composer · Sound Researcher</title>
@@ -17,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Nanum+Myeongjo:wght@400;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261207n">
+<link rel="stylesheet" href="css/style.css?v=20261225a">
 </head>
 <body>
 <a class="skip" href="#about">본문 바로가기 / Skip to content</a>
@@ -40,8 +41,7 @@
     <a href="#media" data-jump><b>04</b><span class="ko">영상·음원</span><span class="en">Recordings</span></a>
     <a href="#research" data-jump><b>05</b><span class="ko">연구</span><span class="en">Research</span></a>
     <a href="#lab" data-jump><b>06</b>Sound Lab</a>
-    <a href="#upcoming" data-jump><b>07</b><span class="ko">일정</span><span class="en">Upcoming</span></a>
-    <a href="#contact" data-jump><b>08</b><span class="ko">연락</span><span class="en">Contact</span></a>
+    <a href="#contact" data-jump><b>07</b><span class="ko">연락</span><span class="en">Contact</span></a>
     <a href="cv.html" class="nav__cv"><b>↗</b>CV</a>
   </nav>
   <div class="nav__tools">
@@ -56,7 +56,7 @@
 <main id="top">
 
 <!-- ============ HERO / PLATE ============ -->
-<section class="hero" id="hero" aria-label="Intro">
+<section class="hero is-active" id="hero" aria-label="Intro">
   <canvas class="hero__plate" id="plate" aria-hidden="true"></canvas>
   <div class="hero__meta mono">
     <p>Percussionist&nbsp;<span>·</span> Composer&nbsp;<span>·</span> Multi&#8209;instrumentalist&nbsp;<span>·</span> Sound&nbsp;&amp;&nbsp;Technology</p>
@@ -77,7 +77,7 @@
     <div class="hint touch"><span class="ko">화면을 탭해서 판을 두드려 보세요</span><span class="en">Tap to strike the plate</span></div>
   </div>
   <a class="hero__next" id="heroNext" href="#upcoming" data-jump></a>
-  <a class="hero__scroll mono" href="#about" data-jump aria-label="Scroll"><span>Scroll</span><i></i></a>
+  <div class="hero__go"><a href="#performances" data-jump><span class="ko">공연 보기</span><span class="en">See performances</span><i aria-hidden="true">→</i></a><a href="#compositions" data-jump><span class="ko">음악 듣기</span><span class="en">Hear the music</span><i aria-hidden="true">→</i></a></div>
 </section>
 
 <!-- ============ ABOUT ============ -->
@@ -85,9 +85,10 @@
   <header class="sec__head">
     <p class="mono sec__no">01</p>
     <h2 class="split"><span class="ko">소개</span><span class="en">About</span></h2>
+    <div class="tabs" role="tablist"><button role="tab" data-go="#about" data-tab="bio"><span class="ko">소개</span><span class="en">Biography</span></button><button role="tab" data-go="#awards" data-tab="awards"><span class="ko">이력·수상</span><span class="en">Background</span></button><button role="tab" data-go="#training" data-tab="training"><span class="ko">교육·연구</span><span class="en">Training</span></button></div>
   </header>
 
-  <div class="about">
+  <div class="panel about" data-panel="bio">
     <figure class="about__portrait reveal">
       <div class="duo"><img src="assets/img/photos/full/IMG_3426.webp" alt="Wan Yoon playing vibraphone on stage" loading="lazy"></div>
       <figcaption class="mono">Photo — on stage, vibraphone</figcaption>
@@ -103,6 +104,7 @@
           <p>윤완(Wan Yoon)은 서울을 기반으로 활동하는 타악기 연주자이자 작곡가, 멀티 인스트루멘탈리스트다. 비브라폰과 마림바를 중심으로 재즈, 클래식, 현대음악 등 다양한 장르를 아우르며, 무대와 작업에 따라 드럼, 팀파니, 라틴퍼커션을 비롯한 여러 타악기를 연주한다. 타블라, 더블베이스, 피아노, 트럼펫, 트롬본, 색소폰 등 다양한 악기를 다루며 음악적 표현의 영역을 확장하고 있다.</p>
           <p>선화예술고등학교를 졸업하고 서울대학교 음악대학에서 타악기를 전공하며 작곡을 복수전공하고 있다. 타악기를 최경환, 최주옥, 박혜지, Edward Choi, 조재범에게, 작곡을 Sebastian Claren, 이철에게 사사했다. Southern California Marimba International Artist Competition Scholastic Solo 부문에서 1위를 수상했다.</p>
           <p>재즈의 즉흥성과 실험성을 바탕으로 자신만의 음악적 언어를 탐구한다. 스윙 시대의 빅밴드부터 비밥과 모던 재즈에 이르기까지 다양한 재즈 양식을 연구하며, 비브라포니스트이자 드러머로 활동하고 있다.</p>
+          <div class="bio__rest">
           <p>특히 비브라폰이 지닌 타악기적 리듬감과 선율악기로서의 가능성, 금속성의 울림과 섬세한 공명이 만들어 내는 독특한 음향적 특성에 주목한다. 국내에서 상대적으로 드물게 연주되는 재즈 비브라폰의 음악적 가능성을 탐구하며, 기존의 재즈 어법을 자신만의 감각으로 재해석하고 다양한 재즈 작품을 솔로 비브라폰으로 구현하기 위한 편곡과 연주 기법을 연구한다. 장르와 형식에 얽매이지 않고 하나의 악기가 만들어 낼 수 있는 음악적 가능성과 표현의 경계를 확장하는 것을 지향한다.</p>
           <p>자신의 밴드 <b>Yoon Wan Quartet</b>을 이끌고 있으며, 서울대학교 중앙재즈동아리 <b>JIVE</b>의 빅밴드에서 편곡과 지휘를 맡았다. <b>J’s Wing</b> 앨범 제작에 참여했으며, 홍콩 HYPERSONIC FEST와 sideCHAIN &amp; FRIENDS 등에서 공연했다.</p>
           <p>클래식과 현대음악 분야에서도 연주 활동을 이어가고 있다. SNU Percussion Ensemble, <b>STUDIO2021</b>, SNU Ensemble Academy 등에서 Andy Akiho, Steven Snowden, Nebojša Živković, Michael Burritt, John Adams, Salvatore Sciarrino 등의 작품을 연주했으며, 부천필하모닉오케스트라, 프라임필하모닉오케스트라, 서울심포닉윈드오케스트라 등 국내 여러 오케스트라에서 객원 연주자로 활동했다.</p>
@@ -111,11 +113,13 @@
           <p>한편 전자음악에서는 기술을 통해 소리의 본질과 표현의 경계를 새롭게 탐색한다. 소리의 생성과 변형, 시간과 공간에 따른 음향적 변화, 시각 및 신체 움직임과의 상호작용을 실험하며, 전통적인 악기와 음악적 형식의 한계를 넘어서는 새로운 청각적 경험을 모색한다.</p>
           <p>음악과 기술이 교차하는 영역에서도 연구를 이어가고 있다. Max/MSP와 TouchDesigner를 활용해 알고리즘 기반의 사운드 생성과 실시간 음향 처리, 소리와 영상 및 신체 움직임 간의 인터랙티브 시스템을 구현하며, 음향학, 오디오 신호처리, 음악 인공지능, 공간음향 등 음악과 공학을 아우르는 분야를 탐구한다. 2025년에는 서울대학교 융합과학기술대학원 음악오디오연구실(MARG)에서 인턴으로 연구에 참여했다.</p>
           <p>2027년 7월 엘림아트센터에서 타악기 독주회를 개최할 예정이다.</p>
+          </div>
         </div>
         <div class="en">
           <p><b>Wan Yoon</b> is a Seoul-based percussionist, composer and multi&#8209;instrumentalist. Centred on vibraphone and marimba, he works across jazz, classical and contemporary music, and depending on the stage and the project he plays drum set, timpani, Latin percussion and many other percussion instruments. He also plays tabla, double bass, piano, trumpet, trombone and saxophone, steadily widening the range of his musical expression.</p>
           <p>A graduate of Sunhwa Arts High School, he studies percussion with a double major in composition at the Seoul National University College of Music. He has studied percussion with Kyunghwan Choi, Juok Choi, Hyeji Park, Edward Choi and Jaebeom Cho, and composition with Sebastian Claren and Chul Lee. He won first prize in the Scholastic Solo division of the Southern California Marimba International Artist Competition.</p>
           <p>Drawing on the spontaneity and experimental spirit of jazz, he searches for a musical language of his own. He studies jazz in its many styles, from the big bands of the swing era through bebop to modern jazz, and performs as a vibraphonist and drummer.</p>
+          <div class="bio__rest">
           <p>He is especially drawn to the vibraphone’s double nature, its rhythmic drive as a percussion instrument and its reach as a melodic one, and to the distinctive sound of its metallic ring and delicate resonance. Exploring the possibilities of jazz vibraphone, still relatively rarely heard in Korea, he reinterprets the jazz idiom through his own sensibility and develops arranging and performance techniques for bringing a wide range of jazz repertoire to solo vibraphone. Unbound by genre or form, he aims to widen what a single instrument can say.</p>
           <p>He leads his own <b>Yoon Wan Quartet</b> and has arranged for and conducted the big band of <b>JIVE</b>, the central jazz club of Seoul National University. He took part in the making of the album <b>J’s Wing</b> and has performed in Hong Kong at HYPERSONIC FEST and with sideCHAIN &amp; FRIENDS, among others.</p>
           <p>He remains active in classical and contemporary music. With the SNU Percussion Ensemble, <b>STUDIO2021</b> and the SNU Ensemble Academy he has performed works by Andy Akiho, Steven Snowden, Nebojša Živković, Michael Burritt, John Adams and Salvatore Sciarrino, among others, and he has appeared as a guest player with orchestras in Korea including the Bucheon Philharmonic, the Prime Philharmonic and the Seoul Symphonic Wind Orchestra.</p>
@@ -124,22 +128,38 @@
           <p>In electronic music, he uses technology to look afresh at the nature of sound and the limits of expression. Experimenting with how sound is generated and transformed, how it changes through time and space, and how it interacts with image and bodily movement, he looks for new listening experiences beyond the limits of traditional instruments and musical forms.</p>
           <p>He also carries out research where music and technology meet. With Max/MSP and TouchDesigner he builds algorithmic sound generation, real-time audio processing and interactive systems linking sound with image and bodily movement, and he studies fields spanning music and engineering, including acoustics, audio signal processing, music AI and spatial audio. In 2025 he interned at the Music &amp; Audio Research Group (MARG) at SNU’s Graduate School of Convergence Science and Technology.</p>
           <p>In July 2027 he will give a solo percussion recital at Elim Art Center, Seoul.</p>
+          </div>
         </div>
+        <button class="more more--ink" id="bioMore" aria-expanded="false"></button>
       </div>
 
-      <dl class="facts reveal">
+    </div>
+  </div>
+
+  <div class="panel cols2" data-panel="awards">
+    <div class="block reveal">
+      <h3 class="mono">Background</h3>
+      <dl class="facts">
         <div><dt class="mono">Education</dt><dd><span class="ko">서울대학교 음악대학 기악과(타악) · 작곡 복수전공 (2020–2027 졸업 예정)<br>선화예술고등학교 — 실기우수 졸업 (2020)<br>서울대학교 중앙재즈동아리 JIVE — 부회장 (2022) · 회장 (2023)</span><span class="en">B.M. Percussion, double major in Composition, Seoul National University (2020–2027, expected)<br>Sunhwa Arts High School — graduated with performance distinction (2020)<br>SNU jazz club JIVE — Vice President (2022) · President (2023)</span></dd></div>
         <div><dt class="mono">Areas</dt><dd><span class="ko">타악기 연주 · 작곡 · 재즈 (비브라폰·드럼) · 빅밴드 편곡·지휘 · 현대음악</span><span class="en">Percussion · Composition · Jazz (vibraphone, drums) · Big band arranging &amp; conducting · Contemporary music</span></dd></div>
         <div><dt class="mono">Instruments</dt><dd>Marimba · Vibraphone · Drum set · Timpani · Latin percussion · Orchestral &amp; hand percussion · Tabla · Double bass · Piano · Trumpet · Trombone · Saxophone</dd></div>
         <div><dt class="mono">Tools</dt><dd>Pro Tools · Ableton Live · Max/MSP · TouchDesigner · Dorico · Dolby Atmos</dd></div>
       </dl>
     </div>
-  </div>
-
-  <div class="about__grid">
     <div class="block reveal">
       <h3 class="mono">Awards</h3>
       <ol class="awards" id="awards"></ol>
+      <figure class="press">
+        <img src="assets/img/photos/thumb/press-2019.webp" alt="Music Education Newspaper article, July 2019" loading="lazy" data-full="assets/img/photos/full/press-2019.webp">
+        <figcaption class="mono">Press — 음악교육신문, 2019.07.17</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="panel cols2" data-panel="training">
+    <div class="block reveal">
+      <h3 class="mono">Research · Workshops · Seminars</h3>
+      <ol class="awards" id="training"></ol>
     </div>
     <div class="block reveal">
       <h3 class="mono">Training &amp; Credentials</h3>
@@ -151,12 +171,6 @@
           <p class="en">Coursework in Music Production &amp; Engineering, Multimedia Music, Acoustics, Electronic Music and Max/MSP · Sound Designer Course (180 hrs), Record Factory · self-study in Dolby Atmos mixing · Certified artist (Korea Arts Welfare Foundation)</p>
         </div>
       </div>
-      <h3 class="mono train-h">Research · Workshops · Seminars</h3>
-      <ol class="awards" id="training"></ol>
-      <figure class="press">
-        <img src="assets/img/photos/thumb/press-2019.webp" alt="Music Education Newspaper article, July 2019" loading="lazy" data-full="assets/img/photos/full/press-2019.webp">
-        <figcaption class="mono">Press — 음악교육신문, 2019.07.17</figcaption>
-      </figure>
     </div>
   </div>
 </section>
@@ -166,20 +180,30 @@
   <header class="sec__head">
     <p class="mono sec__no">02</p>
     <h2 class="split"><span class="ko">공연</span><span class="en">Performances</span></h2>
-    <p class="sec__sub"><span id="perfCount"></span></p>
+    <div class="tabs" role="tablist"><button role="tab" data-go="#performances" data-tab="archive"><span class="ko">공연 기록</span><span class="en">Archive</span></button><button role="tab" data-go="#upcoming" data-tab="upcoming"><span class="ko">다가오는 공연</span><span class="en">Upcoming</span></button><button role="tab" data-go="#gallery" data-tab="gallery"><span class="ko">사진</span><span class="en">Photos</span></button></div>
   </header>
 
+  <div class="panel" data-panel="archive">
   <div class="perf__bar">
-    <div class="chips" id="chips" role="tablist" aria-label="Filter"></div>
-    <div class="views" role="group" aria-label="View">
-      <button class="on" data-view="wall">Wall</button><button data-view="index">Index</button>
+    <div class="yrs" id="yrs" role="group" aria-label="Year"></div>
+    <div class="perf__row">
+      <div class="chips" id="chips" role="group" aria-label="Category"></div>
+      <div class="views" role="group" aria-label="View">
+        <button class="on" data-view="wall">Wall</button><button data-view="index">Index</button>
+      </div>
     </div>
   </div>
-
+  <p class="perf__res" aria-live="polite"><span id="perfCount"></span><button id="perfReset" hidden><span class="ko">필터 해제</span><span class="en">Clear filters</span></button></p>
   <div class="wall" id="wall"></div>
   <div class="index" id="index" hidden></div>
+  <button class="more" id="perfMore" hidden></button>
   <div class="preview" id="preview" aria-hidden="true"><img alt=""></div>
   <p class="note mono"><span class="ko">* 역할 정보와 일부 공연 정보는 업데이트 예정입니다. 포스터를 누르면 크게 볼 수 있습니다.</span><span class="en">* Roles and some details are being updated. Click a poster to enlarge.</span></p>
+  </div>
+
+  <div class="panel" data-panel="upcoming"><div class="upl" id="upList"></div></div>
+
+  <div class="panel gal" data-panel="gallery"><div class="gal__track" id="galTrack" tabindex="0" aria-label="Photo gallery, drag or scroll horizontally"></div></div>
 </section>
 
 <!-- ============ COMPOSITIONS ============ -->
@@ -197,12 +221,12 @@
   <header class="sec__head">
     <p class="mono sec__no">04</p>
     <h2 class="split"><span class="ko">영상·음원</span><span class="en">Recordings</span></h2>
-    <p class="sec__sub"><span class="ko">연주한 작품의 영상과 음원. 계속 업데이트됩니다.</span><span class="en">Performances on video and record — updated continuously.</span></p>
+    <div class="tabs" role="tablist"><button role="tab" data-go="#media" data-tab="own"><span class="ko">영상·음원</span><span class="en">Recordings</span></button><button role="tab" data-go="#youtube" data-tab="youtube"><span class="ko">YouTube</span><span class="en">YouTube</span></button></div>
   </header>
-  <div class="featured" id="featured"></div>
-  <div class="recs" id="recList"></div>
-  <div class="yt__head reveal"><p class="mono label">YouTube — SNU Percussion (SNUP)</p><a class="mono" id="ytMore" target="_blank" rel="noopener">Channel ↗</a></div>
-  <div class="ytgrid" id="ytGrid"></div>
+  <div class="panel" data-panel="own"><div class="featured" id="featured"></div>
+  <div class="recs" id="recList"></div></div>
+  <div class="panel" data-panel="youtube"><div class="yt__head reveal"><p class="mono label">YouTube — SNU Percussion (SNUP)</p><a class="mono" id="ytMore" target="_blank" rel="noopener">Channel ↗</a></div>
+  <div class="ytgrid" id="ytGrid"></div></div>
 </section>
 
 <!-- ============ RESEARCH ============ -->
@@ -263,27 +287,9 @@
   <p class="note mono"><span class="ko">Motor = 실제 비브라폰의 회전 팬(트레몰로) · Pedal = 댐퍼 페달 · Sketch = 이 사이트용 생성 음악 스케치 · Mic/File = 내 소리를 시각화</span><span class="en">Motor = the vibraphone’s rotating fans (tremolo) · Pedal = damper · Sketch = a generative sketch made for this site · Mic/File = visualise your own sound</span></p>
 </section>
 
-<!-- ============ UPCOMING ============ -->
-<section class="sec sec--paper" id="upcoming">
-  <header class="sec__head">
-    <p class="mono sec__no">07</p>
-    <h2 class="split"><span class="ko">다가오는 공연</span><span class="en">Upcoming</span></h2>
-  </header>
-  <div class="upl" id="upList"></div>
-</section>
-
-<!-- ============ GALLERY ============ -->
-<section class="sec gal" id="gallery">
-  <header class="sec__head">
-    <p class="mono sec__no">On stage</p>
-    <h2 class="split"><span class="ko">갤러리</span><span class="en">Gallery</span></h2>
-  </header>
-  <div class="gal__track" id="galTrack" tabindex="0" aria-label="Photo gallery, drag or scroll horizontally"></div>
-</section>
-
 <!-- ============ CONTACT ============ -->
 <section class="sec contact" id="contact">
-  <p class="mono sec__no">08</p>
+  <p class="mono sec__no">07</p>
   <h2 class="contact__big">Let’s get<br><em>groovin’</em></h2>
   <div class="contact__grid">
     <div>
@@ -306,10 +312,13 @@
   <footer class="foot mono">
     <span>© <span id="yr"></span> Wan Yoon 윤완</span>
     <span>Built by hand with Canvas · WebGL · Web Audio — no sound plays until you ask.</span>
-    <a href="#top" data-jump>↑ Top</a>
+    <a href="#top" data-jump><span class="ko">처음으로</span><span class="en">Home</span></a>
   </footer>
 </section>
 </main>
+
+<!-- mini player: appears when music keeps playing after leaving its page -->
+<div class="mini" id="mini" hidden><button id="miniBtn" aria-label="Play / pause"></button><button id="miniGo"><span class="mono">Now playing</span><b id="miniT"></b></button></div>
 
 <!-- lightbox -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Poster" hidden>
@@ -319,12 +328,12 @@
   <button class="lb__nav lb__next" id="lbNext" aria-label="Next">→</button>
 </div>
 
-<script src="js/data.js?v=20261207n"></script>
-<script src="js/audio.js?v=20261207n"></script>
-<script src="js/plate.js?v=20261207n"></script>
-<script src="js/lab.js?v=20261207n"></script>
-<script src="js/peaks.js?v=20261207n"></script>
-<script src="js/media.js?v=20261207n"></script>
-<script src="js/main.js?v=20261207n"></script>
+<script src="js/data.js?v=20261225a"></script>
+<script src="js/audio.js?v=20261225a"></script>
+<script src="js/plate.js?v=20261225a"></script>
+<script src="js/lab.js?v=20261225a"></script>
+<script src="js/peaks.js?v=20261225a"></script>
+<script src="js/media.js?v=20261225a"></script>
+<script src="js/main.js?v=20261225a"></script>
 </body>
 </html>

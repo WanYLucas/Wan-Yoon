@@ -14,7 +14,25 @@
   /* one thing plays at a time */
   const all = new Set();
   function soloize(me){ all.forEach(m=>{ if(m!==me) m.pause(); }); if (A.source==="sketch") A.stopSketch(); }
-  function setOn(){ A.mediaOn=[...all].some(m=>!m.paused); A.emit(); }
+  function setOn(){ A.mediaOn=[...all].some(m=>!m.paused); A.emit(); mini(); }
+
+  /* mini player — music may keep playing while visitors browse other pages */
+  const info=new Map(); let last=null, held=false;
+  const mBox=$("#mini"), mBtn=$("#miniBtn");
+  function mini(){ if(!mBox) return;
+    const on=[...info.keys()].find(m=>!m.paused); if(on){ last=on; held=false; }
+    const show=last && (on||held) && WY.view!==info.get(last).view;
+    mBox.hidden=!show; if(!show) return;
+    $("#miniT").textContent=info.get(last).title; mBtn.innerHTML=last.paused?ICON_PLAY:ICON_PAUSE; }
+  if (mBox){
+    mBtn.addEventListener("click",()=>{ if(last.paused) last.play(); else { held=true; last.pause(); } });
+    $("#miniGo").addEventListener("click",()=>WY.go("#"+info.get(last).view));
+  }
+  document.addEventListener("wy:view",()=>{ held=false; mini();
+    if (!(WY.view==="media" && WY.tab==="own")) document.querySelectorAll("#featured video").forEach(v=>v.pause());
+    // an embedded YouTube player would keep sounding on a hidden page, so put its cover back
+    if (!(WY.view==="media" && WY.tab==="youtube")) document.querySelectorAll("#ytGrid iframe").forEach(f=>f.replaceWith(f._cover));
+  });
 
   /* ---------- waveform player ---------- */
   function player(host, item){
@@ -29,7 +47,7 @@
       el.addEventListener("pause",()=>{ btn.innerHTML=ICON_PLAY; host.classList.remove("on"); setOn(); });
       el.addEventListener("ended",()=>{ el.currentTime=0; draw(); });
       el.addEventListener("timeupdate",()=>{ tOut.textContent=fmt(el.currentTime); });
-      all.add(el); return el; };
+      all.add(el); info.set(el,{title:item.title,view:host.closest("main > section").id}); return el; };
     btn.addEventListener("click", async ()=>{
       const e=ensureEl();
       if (!e.paused){ e.pause(); return; }
@@ -105,10 +123,10 @@
     yt.addEventListener("click",e=>{ const b=e.target.closest("[data-yt]"); if(!b) return; all.forEach(m=>m.pause());
       const f=document.createElement("iframe"); f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
       f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen=true; f.title="YouTube video";
-      b.replaceWith(f); });
+      f._cover=b; b.replaceWith(f); });
     const more=$("#ytMore"); if (more) more.href=WY.youtubeChannel;
   }
   document.addEventListener("click",e=>{ const a=e.target.closest("[data-ytjump]"); if(!a) return; e.preventDefault();
-    const card=document.getElementById("yt-"+a.dataset.ytjump); if(!card) return; card.scrollIntoView({behavior:"smooth",block:"center"});
-    card.classList.add("flash"); setTimeout(()=>card.classList.remove("flash"),1600); });
+    WY.go("#youtube",()=>{ const card=document.getElementById("yt-"+a.dataset.ytjump); if(!card) return;
+      card.scrollIntoView({block:"center"}); card.classList.add("flash"); setTimeout(()=>card.classList.remove("flash"),1600); }); });
 })();

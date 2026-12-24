@@ -17,6 +17,10 @@
 
 `role:""`이면 "역할 업데이트 예정"으로, `check:true`이면 "CHECK" 표시가 붙습니다 (정보 확인 필요 항목).
 
+## 화면 구성 (메뉴 = 한 화면)
+긴 스크롤 대신 메뉴를 누르면 해당 화면만 보입니다. 주소는 `#performances`, `#upcoming`, `#gallery`, `#awards`, `#training`, `#youtube`처럼 화면·탭마다 있어 바로 공유할 수 있습니다. 목록은 `js/main.js`의 `ROUTES`에 있습니다.
+공연의 연도 필터는 `date`에서 자동으로 만들어지므로 새 연도의 공연을 추가하면 버튼도 생깁니다.
+
 ## CV PDF 다시 만들기
 `cv.html`을 브라우저로 열고 KO/EN을 고른 뒤 **인쇄 → PDF로 저장**(A4, 배경 그래픽 켜기) 하면 됩니다.
 저장한 파일을 `assets/cv/WanYoon_CV_KO.pdf` / `WanYoon_CV_EN.pdf`로 덮어쓰면 PDF 다운로드 버튼에 반영됩니다.

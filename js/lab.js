@@ -200,8 +200,8 @@
   /* ---------------- small visuals for research cards ---------------- */
   WY.cardVis = function(canvas, kind){
     const c=canvas.getContext("2d"); let W,H,t=0,vis=false,fb=null,tmp=null;
-    const size=()=>{ const r=canvas.getBoundingClientRect(),d=kind==="chladni"?.5:Math.min(2,devicePixelRatio||1); W=canvas.width=r.width*d; H=canvas.height=r.height*d; };
-    size(); addEventListener("resize",size);
+    const size=()=>{ const r=canvas.getBoundingClientRect(); if(r.width<2) return; const d=kind==="chladni"?.5:Math.min(2,devicePixelRatio||1); W=canvas.width=r.width*d; H=canvas.height=r.height*d; };
+    size(); new ResizeObserver(size).observe(canvas);
     let mx=.5,my=.5; canvas.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height;});
     new IntersectionObserver(es=>{vis=es[0].isIntersecting;}).observe(canvas);
     const bone="rgba(238,233,224,", sig="#ff5a2a";
