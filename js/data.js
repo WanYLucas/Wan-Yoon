@@ -2,6 +2,7 @@
    SITE DATA — edit this file to update the website AND the CV (cv.html).
    - Dates "YYYY-MM-DD". For a range add `end`. Undated → date:"".
    - `img`: poster file name (without .webp) in assets/img/posters/. Optional.
+   - `pages`: extra program pages shown after the poster (files in posters/full/). `time`: "18:00". Optional.
    - `role`: your part. Empty → "역할 업데이트 예정 / Role TBA".
    - `cat`: orchestra | opera | jazz | contemporary | ensemble
    - `cv:1` → listed in the CV (cv.html). `en`: English title used in the EN CV.
@@ -13,7 +14,7 @@ WY.performances = [
   // ── 2027 ─────────────────────────────────────────────
   { date:"2027-07-04", title:"윤완 타악기 독주회 — 엘림아트센터 선데이 콘서트", en:"Wan Yoon Percussion Recital — Elim Art Center Sunday Concert", sub:"Solo Recital", venue:"엘림아트센터", venueEn:"Elim Art Center, Seoul", cat:"contemporary", role:"Solo Recital", cv:1 },
   // ── 2026 ─────────────────────────────────────────────
-  { date:"2026-12-27", title:"작곡가 이철 작곡발표회 〈In-Between〉", en:"Composer Lee Cheol — Composition Recital “In-Between”", sub:"Composition recital", venue:"플랫폼엘", venueEn:"Platform-L, Seoul", cat:"contemporary", role:"", cv:1 },
+  { date:"2026-12-27", time:"18:00", title:"작곡가 이철 작곡발표회 〈In-Between〉", en:"Composer Chul Lee — Composition Recital “In-Between”", sub:"Chamber music · Electronics · Spatialized sound", venue:"플랫폼엘 플랫폼 라이브", venueEn:"Platform Live, Platform-L, Seoul", cat:"contemporary", role:"Percussion", img:"lee-in-between-2026", pages:["lee-in-between-2026-p2","lee-in-between-2026-p3","lee-in-between-2026-p4","lee-in-between-2026-p5"], cv:1 },
   { date:"2026-12-26", title:"철원소년소녀합창단 제27회 정기연주회", en:"Cheorwon Boys & Girls Choir — 27th Regular Concert", sub:"Special guest — Yoon Wan Trio", venue:"철원 청소년회관 홀", venueEn:"Cheorwon Youth Center Hall", cat:"ensemble", role:"Guest — Yoon Wan Trio", img:"IMG_3817", cv:1 },
   { date:"2026-11-29", title:"Orchestra Ferne 창단연주회 (제1회 정기연주회)", en:"Orchestra Ferne — Inaugural Concert", sub:"From Baroque to Classicism — C.P.E. Bach · Mozart · Beethoven", venue:"부천시민회관 대공연장", venueEn:"Bucheon Citizens’ Hall", cat:"orchestra", role:"", img:"IMG_3837", cv:1 },
   { date:"2026-11-22", title:"SNU JIVE 30th Anniversary Concert", en:"SNU JIVE 30th Anniversary Concert", sub:"Seoul National University Jazz Club", venue:"All That Jazz", venueEn:"All That Jazz, Seoul", cat:"jazz", role:"Conductor · JIVE Big Band", img:"IMG_3668", cv:1 },

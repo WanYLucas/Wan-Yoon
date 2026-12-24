@@ -206,15 +206,18 @@
   /* ---------- lightbox ---------- */
   const lb=$("#lb"), lbImg=$("#lbImg"), lbCap=$("#lbCap"); let list=[], pos=0, lastFocus=null;
   function openLB(items, i){ list=items; pos=i; lastFocus=document.activeElement; lb.hidden=false; document.body.style.overflow="hidden"; showLB(); $("#lbX").focus(); }
-  function showLB(){ const it=list[pos]; lbImg.src=it.src; lbImg.alt=it.alt||""; lbCap.innerHTML=it.cap||""; lbImg.style.animation="none"; lbImg.offsetHeight; lbImg.style.animation=""; }
+  function showLB(){ lb.classList.remove("zoom"); const it=list[pos]; lbImg.src=it.src; lbImg.alt=it.alt||""; lbCap.innerHTML=it.cap||""; lbImg.style.animation="none"; lbImg.offsetHeight; lbImg.style.animation=""; }
   function closeLB(){ lb.hidden=true; document.body.style.overflow=""; lastFocus&&lastFocus.focus(); }
   $("#lbX").onclick=closeLB; lb.addEventListener("click",e=>{ if(e.target===lb||e.target.tagName==="FIGURE") closeLB(); });
+  // phones: tap a page to enlarge it, drag to read, tap again to go back
+  lbImg.addEventListener("click",()=>{ if(innerWidth<=760) lb.classList.toggle("zoom"); });
   $("#lbPrev").onclick=()=>{ pos=(pos-1+list.length)%list.length; showLB(); };
   $("#lbNext").onclick=()=>{ pos=(pos+1)%list.length; showLB(); };
   addEventListener("keydown",e=>{ if(lb.hidden) return; if(e.key==="Escape") closeLB(); if(e.key==="ArrowLeft") $("#lbPrev").click(); if(e.key==="ArrowRight") $("#lbNext").click(); });
-  const posterItems=()=>shown().filter(p=>p.img).map(p=>{
-    return { i:p._i, src:`assets/img/posters/full/${p.img}.webp`, alt:p.title,
-      cap:`<span class="d">${fmt(p)}</span>${esc(p.title)}<small>${esc(p.sub)} — ${esc(p.venue)}</small><small>${roleTxt(p)}${p.check?' · <span class="ko">정보 확인 필요</span><span class="en">details to confirm</span>':""}</small>` }; });
+  // a poster plus, when there are any, its program pages
+  const pagesOf=p=>{ const all=[p.img,...(p.pages||[])]; return all.map((f,k)=>({ i:k?-1:p._i, src:`assets/img/posters/full/${f}.webp`, alt:p.title+(k?` — program ${k}`:""),
+      cap:`<span class="d">${fmt(p)}${p.time?" "+p.time:""}${all.length>1?` · ${k+1}/${all.length}`:""}</span>${esc(p.title)}<small>${esc(p.sub)} — ${esc(p.venue)}</small><small>${roleTxt(p)}${p.check?' · <span class="ko">정보 확인 필요</span><span class="en">details to confirm</span>':""}</small>` })); };
+  const posterItems=()=>shown().filter(p=>p.img).flatMap(pagesOf);
   [wall,idx].forEach(el=>el.addEventListener("click",e=>{ const c=e.target.closest("[data-i]"); if(!c) return; if(!P[c.dataset.i].img) return; const items=posterItems(); const k=items.findIndex(x=>x.i===+c.dataset.i); openLB(items, Math.max(0,k)); }));
   $(".press").addEventListener("click",()=>openLB([{src:"assets/img/photos/full/press-2019.webp",alt:"Press",cap:'<span class="d">2019.07.17</span>음악교육신문 — 퍼커셔니스트 윤완, Southern California Marimba 국제 콩쿠르 Scholastic 부문 우승'}],0));
 
@@ -241,14 +244,15 @@
   const dd=d=>Math.round((d-today)/864e5);
   let upHTML=ups.map(p=>{ const n=dd(p._d); return `<article class="upc reveal">
       <div class="upc__d"><small>${p.date.slice(0,4)} · ${["SUN","MON","TUE","WED","THU","FRI","SAT"][p._d.getDay()]}</small>${p.date.slice(5).replace("-",".")}</div>
-      <div class="upc__t">${esc(p.title)}<small>${esc(p.sub)}</small></div>
-      <div class="upc__v">${esc(p.venue)}<br><span class="cd">${n===0?"TODAY":n>0?"D−"+n:""}</span></div>
-      ${p.img?`<img src="assets/img/posters/thumb/${p.img}.webp" alt="" loading="lazy">`:""}</article>`; }).join("");
+      <div class="upc__t">${esc(p.title)}<small>${esc(p.sub)}${p.role&&!p.sub.includes(p.role.split("— ").pop())?" · "+esc(p.role):""}</small></div>
+      <div class="upc__v">${p.time?`<b>${esc(p.time)}</b> · `:""}${esc(p.venue)}<br><span class="cd">${n===0?"TODAY":n>0?"D−"+n:""}</span></div>
+      ${p.img?`<button class="upc__p" data-up="${p._i}"><img src="assets/img/posters/thumb/${p.img}.webp" alt="${esc(p.title)} poster" loading="lazy"><span>${p.pages?'<span class="ko">포스터·프로그램</span><span class="en">Poster &amp; program</span>':'<span class="ko">포스터</span><span class="en">Poster</span>'}</span></button>`:""}</article>`; }).join("");
   upHTML+=WY.upcomingExtra.map(u=>`<article class="upc reveal">
       <div class="upc__d tba"><small>TBA</small>Soon</div>
       <div class="upc__t"><span class="ko">${esc(u.ko)}</span><span class="en">${esc(u.title)}</span><small>${esc(u.note)}</small></div>
       <div class="upc__v">${esc(u.venue)}</div></article>`).join("");
   $("#upList").innerHTML=upHTML||`<p class="note"><span class="ko">예정된 공연이 곧 올라옵니다.</span><span class="en">New dates coming soon.</span></p>`;
+  $("#upList").addEventListener("click",e=>{ const b=e.target.closest("[data-up]"); if(b) openLB(pagesOf(P[b.dataset.up]),0); });
   if (ups[0]){ const p=ups[0]; $("#heroNext").innerHTML=`<span class="pulse"></span><span class="mono">Next · ${fmt(p)}</span><span class="t">${esc(p.title)}</span>`; }
 
   /* ---------- gallery (drag to scroll) ---------- */
