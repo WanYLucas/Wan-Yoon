@@ -159,6 +159,9 @@ WY.recordings = [
   { id:"zigzag", type:"video", title:"Zigzag for Speaking Percussionist", by:{ko:"홍상현 (SangHyun Hong)", en:"SangHyun Hong"},
     note:{ko:"타악기 솔로 · STUDIO2021 작곡 연주회 · 서울대학교 콘서트홀 · 2026.07.06", en:"Percussion solo · STUDIO2021 Composition Concert · SNU Concert Hall · 6 Jul 2026"},
     src:"assets/video/zigzag.mp4", poster:"assets/video/zigzag-poster.webp", dur:497 },
+  { id:"times", type:"youtube", title:"Times Like These", by:{ko:"Makoto Ozone", en:"Makoto Ozone"},
+    note:{ko:"비브라폰·피아노 듀오 · Gary Burton & Makoto Ozone 버전", en:"Vibraphone and piano duo · after the Gary Burton & Makoto Ozone version"},
+    youtube:"NUyD17Wtznw", poster:"assets/video/times-like-these-poster.webp", dur:396 },
   { id:"etude", type:"audio", title:"Etude in e minor", by:{ko:"Pius Cheung", en:"Pius Cheung"},
     note:{ko:"마림바 솔로", en:"Marimba solo"}, src:"assets/audio/etude-e-minor.mp3", peaks:"etude", dur:229 },
 ];

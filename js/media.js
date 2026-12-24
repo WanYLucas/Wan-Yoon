@@ -13,7 +13,7 @@
 
   /* one thing plays at a time */
   const all = new Set();
-  function soloize(me){ all.forEach(m=>{ if(m!==me) m.pause(); }); if (A.source==="sketch") A.stopSketch(); }
+  function soloize(me){ closeYT(); all.forEach(m=>{ if(m!==me) m.pause(); }); if (A.source==="sketch") A.stopSketch(); }
   function setOn(){ A.mediaOn=[...all].some(m=>!m.paused); A.emit(); mini(); }
 
   /* mini player — music may keep playing while visitors browse other pages */
@@ -30,9 +30,13 @@
   }
   document.addEventListener("wy:view",()=>{ held=false; mini();
     if (!(WY.view==="media" && WY.tab==="own")) document.querySelectorAll("#featured video").forEach(v=>v.pause());
-    // an embedded YouTube player would keep sounding on a hidden page, so put its cover back
-    if (!(WY.view==="media" && WY.tab==="youtube")) document.querySelectorAll("#ytGrid iframe").forEach(f=>f.replaceWith(f._cover));
+    closeYT();
   });
+
+  const cover=(id,title,img)=>`<button class="yt__frame" data-yt="${id}" aria-label="Play ${esc(title)} on YouTube"><img src="${esc(img)}" alt="" loading="lazy"><span class="yt__play">${ICON_PLAY}</span></button>`;
+  const cap=r=>`<div class="vid__cap"><span class="mono">${r.type==="youtube"?"YouTube":"Video"} · ${fmt(r.dur)}</span><h3>${esc(r.title)}</h3><p>${T(r.by)}</p><p class="dim">${T(r.note)}</p></div>`;
+  // an embedded player would keep sounding on a hidden page, so put its cover back
+  function closeYT(){ document.querySelectorAll("#media iframe").forEach(f=>f.replaceWith(f._cover)); }
 
   /* ---------- waveform player ---------- */
   function player(host, item){
@@ -95,15 +99,22 @@
     WY.compositions.forEach(w=>player(comp.querySelector(`.pl[data-id="${w.id}"]`), w));
   }
 
+  /* YouTube covers: nothing loads from YouTube until someone presses play */
+  document.addEventListener("click",e=>{ const b=e.target.closest("[data-yt]"); if(!b) return; closeYT(); all.forEach(m=>m.pause()); if (A.source==="sketch") A.stopSketch();
+    const f=document.createElement("iframe"); f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+    f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen=true; f.referrerPolicy="strict-origin-when-cross-origin"; f.title="YouTube video";
+    f._cover=b; b.replaceWith(f); });
+
   /* ---------- recordings: featured video + audio ---------- */
   const feat=$("#featured"), rec=$("#recList");
   WY.recordings.forEach(r=>{
     if (r.type==="video" && feat){
-      feat.innerHTML=`<div class="vid reveal"><video id="vid-${r.id}" controls playsinline preload="none" poster="${esc(r.poster)}"><source src="${esc(r.src)}" type="video/mp4"></video></div>
-        <div class="vid__cap reveal"><span class="mono">Video · ${fmt(r.dur)}</span><h3>${esc(r.title)}</h3><p>${T(r.by)}</p><p class="dim">${T(r.note)}</p></div>`;
-      const v=feat.querySelector("video"); all.add(v);
+      feat.insertAdjacentHTML("beforeend",`<article class="feat reveal"><div class="vid"><video id="vid-${r.id}" controls playsinline preload="none" poster="${esc(r.poster)}"><source src="${esc(r.src)}" type="video/mp4"></video></div>${cap(r)}</article>`);
+      const v=document.getElementById("vid-"+r.id); all.add(v);
       v.addEventListener("play",()=>{ soloize(v); if (A.ctx && A.ctx.state==="running") A.attachMedia(v); setOn(); });
       v.addEventListener("pause",setOn);
+    } else if (r.type==="youtube" && feat){
+      feat.insertAdjacentHTML("beforeend",`<article class="feat reveal"><div class="vid">${cover(r.youtube,r.title,r.poster)}</div>${cap(r)}</article>`);
     } else if (rec){
       const li=document.createElement("article"); li.className="rec reveal";
       li.innerHTML=`<div class="rec__h"><span class="mono">Audio · ${fmt(r.dur)}</span><h3>${esc(r.title)}</h3><p>${T(r.by)} <span class="dim">— ${T(r.note)}</span></p></div><div class="pl" data-id="${r.id}"></div>`;
@@ -115,15 +126,9 @@
   const yt=$("#ytGrid");
   if (yt){
     yt.innerHTML = WY.youtube.map(v=>`<article class="yt reveal" id="yt-${v.id}">
-        <button class="yt__frame" data-yt="${v.id}" aria-label="Play ${esc(v.title)} on YouTube">
-          <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy">
-          <span class="yt__play">${ICON_PLAY}</span></button>
+        ${cover(v.id,v.title,`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`)}
         <div class="yt__meta"><span class="mono">${esc(v.year)} · ${esc(v.note)}</span><h4>${esc(v.title)}</h4><p>${esc(v.by)}</p></div>
       </article>`).join("");
-    yt.addEventListener("click",e=>{ const b=e.target.closest("[data-yt]"); if(!b) return; all.forEach(m=>m.pause());
-      const f=document.createElement("iframe"); f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
-      f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen=true; f.title="YouTube video";
-      f._cover=b; b.replaceWith(f); });
     const more=$("#ytMore"); if (more) more.href=WY.youtubeChannel;
   }
   document.addEventListener("click",e=>{ const a=e.target.closest("[data-ytjump]"); if(!a) return; e.preventDefault();
