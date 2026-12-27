@@ -55,17 +55,51 @@
     return b;
   }
 
+  /* ---------- phones ----------
+     iPhones mute Web Audio while the ring/silent switch is on, unless the page is a
+     "playback" session (iOS 17+) or a media element is playing (older iOS). Do both.
+     iOS also only lets a finished tap — not a touch-down — start audio, and suspends it
+     after calls or app switches, so every later tap wakes it again. */
+  const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+  A.session = function(type){ try{ if (navigator.audioSession) navigator.audioSession.type = type; }catch(e){} };
+  let hush = null;
+  function keepAlive(on){
+    if (!IOS) return;
+    if (!on){ hush && hush.pause(); return; }
+    if (!hush){                                       // half a second of silence, looped
+      const n=4000, b=new Uint8Array(44+n), d=new DataView(b.buffer), w=(o,s)=>{ for(let i=0;i<s.length;i++) b[o+i]=s.charCodeAt(i); };
+      w(0,"RIFF"); d.setUint32(4,36+n,true); w(8,"WAVEfmt "); d.setUint32(16,16,true); d.setUint16(20,1,true); d.setUint16(22,1,true);
+      d.setUint32(24,8000,true); d.setUint32(28,8000,true); d.setUint16(32,1,true); d.setUint16(34,8,true); w(36,"data"); d.setUint32(40,n,true); b.fill(128,44);
+      hush=new Audio(URL.createObjectURL(new Blob([b],{type:"audio/wav"}))); hush.loop=true; hush.setAttribute("playsinline","");
+    }
+    if (hush.paused){ const q=hush.play(); q && q.catch(()=>{}); }
+  }
+  // resolves when audio runs, and never hangs if the browser is still waiting for a tap
+  A.wake = function(){
+    const ctx = A.ensure(); if (!ctx) return Promise.resolve(false);
+    if (!A.micStream) A.session("playback");
+    if (ctx.state === "running") return Promise.resolve(true);
+    return Promise.race([ ctx.resume().then(()=>true, ()=>false), new Promise(r=>setTimeout(()=>r(false),500)) ]);
+  };
+  const wanted = () => A.ctx && (A.enabled || A.mediaOn);
+  ["pointerup","touchend","click","keydown"].forEach(t=>document.addEventListener(t,()=>{ if (!wanted()) return; if (A.enabled) keepAlive(true); if (A.ctx.state!=="running") A.wake(); },{capture:true,passive:true}));
+  document.addEventListener("visibilitychange",()=>{ if (document.hidden) keepAlive(false); else if (wanted()){ if (A.enabled) keepAlive(true); A.wake(); } });
+
+  // a short rolled chord, so turning sound on is itself audible
+  A.greet = function(){ [62,69,72,76].forEach((m,i)=>setTimeout(()=>A.strike(A.midi(m),.62,{inst:"vibes",sustain:true}),60+i*85)); };
+
   A.enable = async function(){
     const ctx = A.ensure(); if (!ctx) return false;
-    if (ctx.state !== "running") await ctx.resume();
-    A.enabled = true;
+    A.enabled = true; keepAlive(true);
+    const woke = A.wake();                            // called inside the tap itself
     A.master.gain.cancelScheduledValues(ctx.currentTime);
     A.master.gain.setTargetAtTime(.8, ctx.currentTime, .05);
     A.emit();
+    await woke;
     return true;
   };
   A.disable = function(){
-    A.enabled = false;
+    A.enabled = false; keepAlive(false);
     if (A.ctx){ A.master.gain.setTargetAtTime(0, A.ctx.currentTime, .05); }
     A.stopSketch(); A.stopMic();
     A.emit();
@@ -131,13 +165,13 @@
 
   /* ---------- microphone (analysis only, never to speakers) ---------- */
   A.startMic = async function(){
-    await A.enable();
+    await A.enable(); A.session("play-and-record");
     const s = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:false, noiseSuppression:false } });
     A.micStream = s; A.micNode = A.ctx.createMediaStreamSource(s); A.micNode.connect(A.monitor);
     A.source = "mic"; A.emit();
   };
   A.stopMic = function(){
-    if (A.micStream){ A.micStream.getTracks().forEach(t=>t.stop()); try{A.micNode.disconnect()}catch(e){} A.micStream=null; }
+    if (A.micStream){ A.micStream.getTracks().forEach(t=>t.stop()); try{A.micNode.disconnect()}catch(e){} A.micStream=null; A.session("playback"); }
     if (A.source==="mic") A.source="instrument"; A.emit();
   };
 

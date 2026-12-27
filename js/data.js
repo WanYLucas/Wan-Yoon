@@ -272,6 +272,63 @@ WY.contact = {
 /* ---------- line-break polish (shared by site + CV) ----------
    Glues brackets, middle dots, slashes and hyphens to the word they belong to
    (U+2060 word joiner), so "회장(2023)을" or "180-hour" never split across lines. */
+/* ---------- English wording for the EN version (Korean text → English) ----------
+   Used when a performance has no `en` / `venueEn` / `subEn` of its own. */
+WY.enText = {
+  "자이브 봄 기획공연":"SNU JIVE Spring Concert",
+  "Under the Stars — 도영전자산업":"Under the Stars — Doyoung Electronics",
+  "STUDIO2021 기획 연주회 — 작품 발표회":"STUDIO2021 Concert — New Works",
+  "SNU Symphony Orchestra — 협주곡의 밤":"SNU Symphony Orchestra — Concerto Night",
+  "협주곡의 밤 — SNU Symphony Orchestra":"Concerto Night — SNU Symphony Orchestra",
+  "SNU Philharmonic Orchestra — 협주곡의 밤":"SNU Philharmonic Orchestra — Concerto Night",
+  "푸치니 서거 100주년 기념 Puccini Opera Festival":"Puccini Opera Festival — Centenary of Puccini’s Death",
+  "SNU Symphony Orchestra 정기연주회":"SNU Symphony Orchestra — Regular Concert",
+  "SNU 심포니 오케스트라 정기연주회":"SNU Symphony Orchestra — Regular Concert",
+  "SNU Philharmonic Orchestra 정기연주회":"SNU Philharmonic Orchestra — Regular Concert",
+  "코랄 TGY 13주년 기념 음악회 — A Night of Romantic Music":"Chorale TGY 13th Anniversary — A Night of Romantic Music",
+  "코랄 TGY & TGY 심포니 오케스트라 10주년 기념 연주회":"Chorale TGY & TGY Symphony Orchestra — 10th Anniversary Concert",
+  "SNU Symphonic Band 2024 봄 정기연주회":"SNU Symphonic Band — Spring Concert 2024",
+  "제33회 서울대학교 음악대학 정기 오페라 — 모차르트 〈후궁으로부터의 도주〉":"33rd SNU College of Music Opera — Mozart “Die Entführung aus dem Serail”",
+  "제32회 서울대학교 음악대학 정기 오페라 — 오펜바흐 〈호프만의 이야기〉":"32nd SNU College of Music Opera — Offenbach “Les contes d’Hoffmann”",
+  "SNUPO 제61회 정기연주회":"SNUPO 61st Regular Concert",
+  "SNUPO 제60회 정기연주회":"SNUPO 60th Regular Concert",
+  "Jayson Chan 기획공연 〈자아상〉":"Jayson Chan — “Self-Portrait”",
+  "서울대학교 음악대학 가을콘서트":"SNU College of Music — Autumn Concert",
+  "낙성대 롤링락70s":"Rolling Rock 70s, Nakseongdae",
+  "서울대학교 49동 예술관 콘서트홀":"SNU Concert Hall (Bldg. 49)", "서울대학교 예술관 콘서트홀":"SNU Concert Hall (Bldg. 49)",
+  "서울대학교 음악대학 49동 콘서트홀":"SNU Concert Hall (Bldg. 49)", "서울대학교 음악대학 49동 예술관 콘서트홀":"SNU Concert Hall (Bldg. 49)",
+  "서울대학교 음악대학 예술관(49동) 콘서트홀":"SNU Concert Hall (Bldg. 49)", "서울대학교 음악대학 콘서트홀":"SNU Concert Hall (Bldg. 49)",
+  "서울대학교 미술관 오디토리움":"SNU Museum of Art Auditorium",
+  "서울대학교 관악캠퍼스 & 아트코리아랩":"SNU Gwanak Campus & Art Korea Lab",
+  "롯데콘서트홀":"Lotte Concert Hall, Seoul", "영산아트홀":"Youngsan Art Hall, Seoul", "예술의전당 콘서트홀":"Seoul Arts Center Concert Hall",
+  "서울대학교 문화관 대강당":"SNU Cultural Center, Main Hall", "서울대학교 73동 문화관 대강당":"SNU Cultural Center, Main Hall", "홍대 벨로주":"Veloso, Hongdae",
+  "JIVE Big Band 3기 · Dir. 윤완":"JIVE Big Band · Dir. Wan Yoon", "JIVE Big Band 2기 · 지휘 윤완":"JIVE Big Band · Cond. Wan Yoon",
+  "J. Haydn — Die Schöpfung · Chorale TGY & TGY Symphony Orchestra · Cond. 양태갑":"J. Haydn — Die Schöpfung · Chorale TGY & TGY Symphony Orchestra",
+  "홍상현 (SangHyun Hong) 작곡 · 타악기 솔로":"Composed by SangHyun Hong · Percussion solo",
+  "김성진 지휘자 박사과정 연구발표회 · Terroir Youth Choir & Singsingchoir":"Doctoral conducting recital · Terroir Youth Choir & Singsingchoir",
+  "타악기 객원 · Guest percussion":"Guest percussion", "한국합창총연합회 창립 55주년 기념":"55th anniversary of the Korea Choral Federation",
+  "윤완 Vib. · 서한결 Pf. · 이예녹 Bs. · 유한결 Dr.":"Vibraphone · Piano · Bass · Drums", "윤완 Vib. · 조민주 Pf. · 안덕환 Bs. · 김범준 Dr.":"Vibraphone · Piano · Bass · Drums",
+  "P. 장호연 · B. 김도영 · V. 구동희 · G. 허수웅 · D. 윤완":"Piano · Bass · Vocal · Guitar · Drums (Wan Yoon)",
+  "Mozart · Vitali · 최성환 〈아리랑 환상곡〉":"Mozart · Vitali · “Arirang Fantasy”", "with 안석진 재즈 콰르텟":"with a jazz quartet",
+  "〈전원일기〉판 사랑의 묘약 — G. Donizetti":"G. Donizetti — “L’elisir d’amore” in a Korean rural setting",
+  "서울대 중앙재즈동아리 자이브":"SNU Jazz Club JIVE", "서울대학교 중앙재즈동아리 자이브":"SNU Jazz Club JIVE", "서울대 재즈 동아리 자이브":"SNU Jazz Club JIVE", "서울대 재즈동아리":"SNU Jazz Club JIVE", "서울대학교 중앙 재즈동아리":"SNU Jazz Club JIVE",
+  "with 누원초 푸른꿈 합창단":"with an elementary school choir", "현대 음악 연주 및 제작 실습 연계 프로그램":"Contemporary music performance & production programme",
+  "한국교회합창단총연합회":"Korean church choirs’ federation", "지휘 장윤성":"Orchestral concert", "서초문화재단 · Composition recital":"Seocho Foundation for Arts and Culture · Composition recital",
+  "F. Mendelssohn · 김효근":"F. Mendelssohn · Korean art song", "여름, 밤, 해변 — with JIVE":"Summer, night, beach — with JIVE",
+  "뉴서울필하모닉 오케스트라 · G. Donizetti":"New Seoul Philharmonic · G. Donizetti", "뉴서울필하모닉 오케스트라 · G. Puccini":"New Seoul Philharmonic · G. Puccini",
+  "엘아트필하모닉오케스트라 · 하남소년소녀합창단":"L-Art Philharmonic Orchestra · Hanam Boys & Girls Choir", "북한이탈주민 하나원 마음쉼터 개소식":"Opening of the Hanawon rest centre",
+  "차이코프스키 우울한 세레나데 · 교향곡 제6번 〈비창〉":"Tchaikovsky — Sérénade mélancolique · Symphony No. 6 “Pathétique”", "오케스트라 공연":"Orchestral concert",
+  "R. Strauss · A. Dvořák · F. Gulda — 엔하모니필하모닉오케스트라":"R. Strauss · A. Dvořák · F. Gulda — Enharmony Philharmonic Orchestra",
+  "Akiho · Glass (arr. 윤완) 외":"Akiho · Glass (arr. Wan Yoon) and others", "크리스마스 영화음악 콘서트":"Christmas film-music concert",
+  "HK와 함께하는 행복나무플러스 · 보호종료아동 장학기금 마련 자선연주회":"Charity concert for young adults leaving care",
+  "해설음악회 V · 지휘 윤한결 · 해설 유정우 — Mendelssohn · Elgar · Ives · Gershwin":"Lecture concert V — Mendelssohn · Elgar · Ives · Gershwin",
+  "스승과 제자가 함께 전하는 화합의 메세지":"Teachers and students on one stage", "부천필하모닉오케스트라":"Bucheon Philharmonic Orchestra", "화합":"Harmony"
+};
+WY.performances.forEach(p=>{ const t=WY.enText; p.en=p.en||t[p.title]; p.venueEn=p.venueEn||t[p.venue]; p.subEn=p.subEn||t[p.sub]; });
+
+/* Concert days run on Korean time, wherever the visitor is. → "2026-12-28" */
+WY.today = () => { const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).map(x=>[x.type,x.value])); return `${p.year}-${p.month}-${p.day}`; };
+
 WY.fixBreaks = function(root){
   const WJ="⁠", skip=/^(SCRIPT|STYLE|TEXTAREA|CODE|PRE)$/;
   const tw=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>skip.test(n.parentNode.nodeName)?2:1});
@@ -282,7 +339,8 @@ WY.fixBreaks = function(root){
        .replace(/([)\]〉》」』”"'])([^\s⁠.,;:!?])/g,"$1"+WJ+"$2")  // …)을  …〉와
        .replace(/([^\s])([·\/–-])(?=[^\s])/g,"$1"+WJ+"$2"+WJ)          // 편곡·지휘  180-hour  Jan–28
        .replace(/^([.,;:!?)\]〉》」』”])/,WJ+"$1")
+       .replace(/ ([—–]) /g,"\u00a0$1 ").replace(/ & /g," &\u00a0")     // dash stays at line end, & starts nothing
        .replace(/ ([·•|]) /g,"\u00a0$1 ")                                 // separator dot stays at line end
-       .replace(/\b(Hong|Big|Pro|Ableton|Dolby|Wan|Yoon|Sound|Music &|SNU) (Kong|Band|Tools|Live|Atmos|Yoon|Wan|Lab|Audio|JIVE)\b/g,"$1\u00a0$2"); // keep names together                       // keep leading punctuation on previous line
+       .replace(/\b(Hong|Big|Pro|Ableton|Dolby|Wan|Yoon|Sound|SNU|Edward|Chul|Hyeji|Juok|Kyunghwan|Jaebeom|Sebastian|Makoto|Gary) (Kong|Band|Tools|Live|Atmos|Yoon|Wan|Lab|Audio|JIVE|Choi|Lee|Park|Cho|Claren|Ozone|Burton)\b/g,"$1\u00a0$2"); // keep names together                       // keep leading punctuation on previous line
     if(t!==o) n.nodeValue=t; });
 };

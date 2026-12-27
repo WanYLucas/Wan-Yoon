@@ -55,7 +55,7 @@
     btn.addEventListener("click", async ()=>{
       const e=ensureEl();
       if (!e.paused){ e.pause(); return; }
-      if (A.canTap){ A.ensure(); try{ await A.ctx.resume(); }catch(_){} A.attachMedia(e); }
+      if (A.canTap){ await A.wake(); A.attachMedia(e); }
       try{ await e.play(); }catch(err){ console.warn(err); }
     });
     // seek
@@ -127,7 +127,7 @@
   if (yt){
     yt.innerHTML = WY.youtube.map(v=>`<article class="yt reveal" id="yt-${v.id}">
         ${cover(v.id,v.title,`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`)}
-        <div class="yt__meta"><span class="mono">${esc(v.year)} · ${esc(v.note)}</span><h4>${esc(v.title)}</h4><p>${esc(v.by)}</p></div>
+        <div class="yt__meta"><span class="mono">${v.note.includes(v.year)?"":esc(v.year)+" · "}${esc(v.note)}</span><h4>${esc(v.title)}</h4><p>${esc(v.by)}</p></div>
       </article>`).join("");
     const more=$("#ytMore"); if (more) more.href=WY.youtubeChannel;
   }

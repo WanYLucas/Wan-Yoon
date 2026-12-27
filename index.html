@@ -2,9 +2,10 @@
 <html lang="ko" data-lang="ko">
 <head>
 <meta charset="utf-8">
-<script>(function(){var V="20261225e";try{fetch("version.txt?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&!sessionStorage.getItem("wy-r"+t)){sessionStorage.setItem("wy-r"+t,"1");location.replace(location.pathname+"?v="+t+location.hash);}}).catch(function(){});}catch(e){}})();</script>
+<script>(function(){var V="20261228a";try{fetch("version.txt?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&!sessionStorage.getItem("wy-r"+t)){sessionStorage.setItem("wy-r"+t,"1");location.replace(location.pathname+"?v="+t+location.hash);}}).catch(function(){});}catch(e){}})();</script>
 <script>document.documentElement.classList.add("js");if(location.hash.length>1)document.documentElement.classList.add("deep")</script>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wan-Yoon | 윤완 — Percussionist · Composer · Sound Researcher</title>
 <meta name="description" content="Wan Yoon (윤완) — percussionist, composer and sound researcher based in Seoul. Performances, compositions, research and an interactive sound lab.">
@@ -18,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Nanum+Myeongjo:wght@400;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261225e">
+<link rel="stylesheet" href="css/style.css?v=20261228a">
 </head>
 <body>
 <a class="skip" href="#about">본문 바로가기 / Skip to content</a>
@@ -31,7 +32,7 @@
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
   <a class="nav__mark" href="#top" data-jump aria-label="Home">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5"/><path d="M6 20c3.5-7 7-7 10.5 0s7 7 10.5 0 7-7 7 0"/></svg>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9 12 29 20 17.5 28 29 36 9M13.5 7 20 17.5 26.5 7M20 17.5V34.5"/><g class="m"><circle cx="4" cy="8" r="2.7"/><circle cx="13.5" cy="6.4" r="2.7"/><circle cx="26.5" cy="6.4" r="2.7"/><circle class="o" cx="36" cy="8" r="2.7"/></g></svg>
     <span>Wan Yoon<i>윤완</i></span>
   </a>
   <nav class="nav__links" aria-label="Primary">
@@ -47,7 +48,7 @@
   <div class="nav__tools">
     <button class="lang" id="langBtn" aria-label="Switch language"><span data-l="ko">KO</span>/<span data-l="en">EN</span></button>
     <button class="snd" id="soundBtn" aria-pressed="false" aria-label="Sound on/off">
-      <span class="snd__bars"><i></i><i></i><i></i><i></i></span><span class="snd__txt">Sound off</span>
+      <span class="snd__bars"><i></i><i></i><i></i><i></i></span><span class="snd__txt"><i>Sound </i>off</span>
     </button>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
   </div>
@@ -140,7 +141,7 @@
     <div class="block reveal">
       <h3 class="mono">Background</h3>
       <dl class="facts">
-        <div><dt class="mono">Education</dt><dd><span class="ko">서울대학교 음악대학 기악과(타악) · 작곡 복수전공 (2020–2027 졸업 예정)<br>선화예술고등학교 — 실기우수 졸업 (2020)<br>서울대학교 중앙재즈동아리 JIVE — 부회장 (2022) · 회장 (2023)</span><span class="en">B.M. Percussion, double major in Composition, Seoul National University (2020–2027, expected)<br>Sunhwa Arts High School — graduated with performance distinction (2020)<br>SNU jazz club JIVE — Vice President (2022) · President (2023)</span></dd></div>
+        <div><dt class="mono">Education</dt><dd><span class="ko"><span class="edu">서울대학교 음악대학 기악과(타악) · 작곡 복수전공 <small><span class=nb>(2020–2027 졸업 예정)</span></small></span><span class="edu">선화예술고등학교 — 실기우수 졸업 <small><span class=nb>(2020)</span></small></span><span class="edu">서울대학교 중앙재즈동아리 JIVE <small><span class="nb">부회장 (2022)</span> · <span class="nb">회장 (2023)</span></small></span></span><span class="en"><span class="edu">B.M. Percussion, double major in Composition, Seoul National University <small><span class=nb>(2020–2027, expected)</span></small></span><span class="edu">Sunhwa Arts High School — graduated with performance distinction <small><span class=nb>(2020)</span></small></span><span class="edu">SNU jazz club JIVE <small><span class="nb">Vice President (2022)</span> · <span class="nb">President (2023)</span></small></span></span></dd></div>
         <div><dt class="mono">Areas</dt><dd><span class="ko">타악기 연주 · 작곡 · 재즈 (비브라폰·드럼) · 빅밴드 편곡·지휘 · 현대음악</span><span class="en">Percussion · Composition · Jazz (vibraphone, drums) · Big band arranging &amp; conducting · Contemporary music</span></dd></div>
         <div><dt class="mono">Instruments</dt><dd>Marimba · Vibraphone · Drum set · Timpani · Latin percussion · Orchestral &amp; hand percussion · Tabla · Double bass · Piano · Trumpet · Trombone · Saxophone</dd></div>
         <div><dt class="mono">Tools</dt><dd>Pro Tools · Ableton Live · Max/MSP · TouchDesigner · Dorico · Dolby Atmos</dd></div>
@@ -249,7 +250,7 @@
   <header class="sec__head">
     <p class="mono sec__no">06</p>
     <h2 class="split">Sound Lab</h2>
-    <p class="sec__sub"><span class="ko">브라우저 안의 비브라폰. 음판을 누르거나 쓸어 보세요. 키보드 <span class="nw"><kbd>Z</kbd>–<kbd>M</kbd>,</span> <span class="nw"><kbd>Q</kbd>–<kbd>I</kbd>로도</span> 연주할 수 있습니다.</span><span class="en">A vibraphone in your browser. Tap or sweep the bars — or play with keys <span class="nw"><kbd>Z</kbd>–<kbd>M</kbd></span> and <span class="nw"><kbd>Q</kbd>–<kbd>I</kbd>.</span></span></p>
+    <p class="sec__sub"><span class="ko">브라우저 안의 비브라폰. 음판을 누르거나 쓸어 보세요. <span class="keys-hint">키보드 <span class="nw"><kbd>Z</kbd>–<kbd>M</kbd>,</span> <span class="nw"><kbd>Q</kbd>–<kbd>I</kbd>로도</span> 연주할 수 있습니다.</span></span><span class="en">A vibraphone in your browser. Tap or sweep the bars.<span class="keys-hint"> Keys <span class="nw"><kbd>Z</kbd>–<kbd>M</kbd></span> and <span class="nw"><kbd>Q</kbd>–<kbd>I</kbd></span> play too.</span></span></p>
   </header>
 
   <div class="lab__stage">
@@ -328,12 +329,12 @@
   <button class="lb__nav lb__next" id="lbNext" aria-label="Next">→</button>
 </div>
 
-<script src="js/data.js?v=20261225e"></script>
-<script src="js/audio.js?v=20261225e"></script>
-<script src="js/plate.js?v=20261225e"></script>
-<script src="js/lab.js?v=20261225e"></script>
-<script src="js/peaks.js?v=20261225e"></script>
-<script src="js/media.js?v=20261225e"></script>
-<script src="js/main.js?v=20261225e"></script>
+<script src="js/data.js?v=20261228a"></script>
+<script src="js/audio.js?v=20261228a"></script>
+<script src="js/plate.js?v=20261228a"></script>
+<script src="js/lab.js?v=20261228a"></script>
+<script src="js/peaks.js?v=20261228a"></script>
+<script src="js/media.js?v=20261228a"></script>
+<script src="js/main.js?v=20261228a"></script>
 </body>
 </html>

@@ -29,12 +29,12 @@
   $("#recs").innerHTML=`<ul class="cols">`+recs.map(r=>`<li><i>${esc(r.t)}</i>${r.by?" — "+r.by:""} <small>${r.n} · ${r.m}</small></li>`).join("")+`</ul>`;
 
   // performances by year
-  const today=new Date(); today.setHours(0,0,0,0);
+  const today=WY.today();
   const P=WY.performances.filter(p=>p.cv && p.date).sort((a,b)=>b.date.localeCompare(a.date));
   const by={}; P.forEach(p=>(by[p.date.slice(0,4)]=by[p.date.slice(0,4)]||[]).push(p));
   $("#perf").innerHTML=Object.keys(by).sort((a,b)=>b-a).map(y=>`<div class="yr"><span class="y">${y}</span><ul>`+
     by[y].map(p=>{ const d=p.date.slice(5).replace("-",".")+(p.end?"–"+p.end.slice(5).replace("-","."):"");
-      const up=new Date(p.date+"T00:00:00")>=today;
+      const up=(p.end||p.date)>=today;
       return `<li><span class="d">${d}</span><span class="t">${B(p.title,p.en)}${p.role?` <em>${esc(p.role)}</em>`:""}${up?` <em class="up">${B("예정","upcoming")}</em>`:""}<small>${B(p.venue,p.venueEn||p.venue)}</small></span></li>`; }).join("")+`</ul></div>`).join("")
     + `<p class="note">${B("이 외 오케스트라 및 오페라, 윈드앙상블, 현대음악, 작곡발표 등 다수 연주","Plus numerous orchestra, opera, wind ensemble, contemporary music and composition-premiere performances")}</p>`;
 

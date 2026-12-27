@@ -17,8 +17,8 @@
 
   /* ---------- sound button + meter ---------- */
   const sb=$("#soundBtn"), sbt=sb.querySelector(".snd__txt"), sbars=sb.querySelectorAll(".snd__bars i");
-  sb.addEventListener("click",()=>{ A.enabled ? A.disable() : A.enable(); });
-  A.on(()=>{ sb.setAttribute("aria-pressed",A.enabled); sbt.textContent=A.enabled?"Sound on":"Sound off"; });
+  sb.addEventListener("click",()=>{ if (A.enabled) A.disable(); else { A.enable(); A.greet(); } });
+  A.on(()=>{ sb.setAttribute("aria-pressed",A.enabled); sbt.innerHTML="<i>Sound </i>"+(A.enabled?"on":"off"); });
   (function meter(){ const lv=A.live()?A.read():0; sbars.forEach((b,i)=>b.style.height=(3+Math.min(8,lv*30*(1+Math.sin(performance.now()/90+i*1.7)*.5)))+"px"); requestAnimationFrame(meter); })();
 
   // toast hint when someone strikes the plate with sound off
@@ -27,7 +27,7 @@
     const t=document.createElement("button"); t.className="toast";
     t.innerHTML=`<span class="ko">소리를 켜면 판이 울립니다 — 켜기</span><span class="en">Turn sound on to hear the plate</span>`;
     Object.assign(t.style,{position:"fixed",left:"50%",bottom:"84px",transform:"translateX(-50%)",zIndex:120,padding:"10px 18px",borderRadius:"99px",background:"#ff5a2a",color:"#0d0d0c",font:"500 13px var(--sans)",boxShadow:"0 10px 30px rgba(0,0,0,.4)"});
-    t.onclick=()=>{ A.enable(); t.remove(); }; document.body.appendChild(t); setTimeout(()=>t.remove(),5000);
+    t.onclick=()=>{ A.enable(); A.greet(); t.remove(); }; document.body.appendChild(t); setTimeout(()=>t.remove(),5000);
   });
 
   /* ---------- pages: every menu item opens its own view, no long scroll ----------
@@ -59,7 +59,7 @@
     sec.querySelectorAll(".panel").forEach(p=>p.hidden=p.dataset.panel!==tab);
     sec.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
     links.forEach(a=>{ const on=a.getAttribute("href")==="#"+v; a.classList.toggle("cur",on); on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"); });
-    WY.view=v; WY.tab=tab; html.classList.remove("deep");
+    WY.view=v; WY.tab=tab; html.dataset.view=v; html.classList.remove("deep");
     scrollTo(0,y||0); navTone(); retitle();
     document.dispatchEvent(new Event("wy:view"));
   }
@@ -127,11 +127,13 @@
   }
 
   /* ---------- dates ---------- */
-  const today=new Date(); today.setHours(0,0,0,0);
+  const B2=(ko,en)=>en?`<span class="ko">${esc(ko)}</span><span class="en">${esc(en)}</span>`:esc(ko);
+  let dayKey=WY.today(), today=new Date(dayKey+"T00:00:00");
   const P=WY.performances.map((p,i)=>({...p,_i:i, _d:p.date?new Date(p.date+"T00:00:00"):null, _e:p.end?new Date(p.end+"T00:00:00"):null}));
   const fmt=p=>{ if(!p.date) return "—"; const d=p.date.replaceAll("-","."); if(!p.end) return d; const e=p.end.split("-"); const s=p.date.split("-"); return d+" – "+(e[0]!==s[0]?e.join("."):e[1]!==s[1]?e[1]+"."+e[2]:e[2]); };
   const yearOf=p=>p.date?p.date.slice(0,4):(p.year||"—");
   const isPast=p=>p._d && (p._e||p._d) < today;
+  const isNow=p=>p._d && p._d<=today && !isPast(p);      // on stage today (or running over several days)
   const roleTxt=p=> p.role ? esc(p.role) : `<span class="ko">역할 업데이트 예정</span><span class="en">Role TBA</span>`;
 
   /* ---------- performances: year × category filters, wall / index ---------- */
@@ -157,16 +159,16 @@
 
   function cardHTML(p){
     const up=p._d && !isPast(p);
-    const flag=up?`<span class="flag">UPCOMING</span>`:p.check?`<span class="flag" style="background:#8b867c">CHECK</span>`:"";
+    const flag=up?`<span class="flag${isNow(p)?" flag--now":""}">${isNow(p)?"TODAY":"UPCOMING"}</span>`:p.check?`<span class="flag" style="background:#8b867c">CHECK</span>`:"";
     if (p.img) return `<button class="card" data-i="${p._i}"><div class="card__in">
         <img src="assets/img/posters/thumb/${p.img}.webp" alt="${esc(p.title)} poster" loading="lazy" decoding="async">
         <span class="card__shine"></span>${flag}</div>
-        <span class="card__meta"><span class="d">${fmt(p)}</span><span class="t">${esc(p.title)}</span><span class="v">${esc(p.venue)}</span></span></button>`;
+        <span class="card__meta"><span class="d">${fmt(p)}</span><span class="t">${B2(p.title,p.en)}</span><span class="v">${B2(p.venue,p.venueEn)}</span></span></button>`;
     return `<div class="card card--txt"><div class="card__in"><div class="txtc${up?" up":""}">${flag}
-        <span class="txtc__d">${p.date?p.date.slice(5).replace("-","."):"—"}<small>${yearOf(p)}</small></span><span class="txtc__t">${esc(p.title)}</span>
-        <span class="txtc__v mono">${esc(p.venue)}</span>${p.role?`<span class="txtc__r mono">${esc(p.role)}</span>`:""}</div></div></div>`;
+        <span class="txtc__d">${p.date?p.date.slice(5).replace("-","."):"—"}<small>${yearOf(p)}</small></span><span class="txtc__t">${B2(p.title,p.en)}</span>
+        <span class="txtc__v mono">${B2(p.venue,p.venueEn)}</span>${p.role?`<span class="txtc__r mono">${esc(p.role)}</span>`:""}</div></div></div>`;
   }
-  const rowHTML=p=>`<button class="row${p.img?"":" row--txt"}" data-i="${p._i}" data-img="${p.img||""}"><span class="d">${fmt(p)}</span><span class="t">${esc(p.title)}<small>${esc(p.sub)}</small></span><span class="v">${esc(p.venue)}</span><span class="r ${p.role?"has":""}">${roleTxt(p)}</span></button>`;
+  const rowHTML=p=>`<button class="row${p.img?"":" row--txt"}" data-i="${p._i}" data-img="${p.img||""}"><span class="d">${fmt(p)}</span><span class="t">${B2(p.title,p.en)}<small>${B2(p.sub,p.subEn)}</small></span><span class="v">${B2(p.venue,p.venueEn)}</span><span class="r ${p.role?"has":""}">${roleTxt(p)}</span></button>`;
 
   function renderPerf(fresh){
     const items=shown(), w=view==="wall", box=w?wall:idx, make=w?cardHTML:rowHTML;
@@ -216,7 +218,7 @@
   addEventListener("keydown",e=>{ if(lb.hidden) return; if(e.key==="Escape") closeLB(); if(e.key==="ArrowLeft") $("#lbPrev").click(); if(e.key==="ArrowRight") $("#lbNext").click(); });
   // a poster plus, when there are any, its program pages
   const pagesOf=p=>{ const all=[p.img,...(p.pages||[])]; return all.map((f,k)=>({ i:k?-1:p._i, src:`assets/img/posters/full/${f}.webp`, alt:p.title+(k?` — program ${k}`:""),
-      cap:`<span class="d">${fmt(p)}${p.time?" "+p.time:""}${all.length>1?` · ${k+1}/${all.length}`:""}</span>${esc(p.title)}<small>${esc(p.sub)} — ${esc(p.venue)}</small><small>${roleTxt(p)}${p.check?' · <span class="ko">정보 확인 필요</span><span class="en">details to confirm</span>':""}</small>` })); };
+      cap:`<span class="d">${fmt(p)}${p.time?" "+p.time:""}${all.length>1?` · ${k+1}/${all.length}`:""}</span>${B2(p.title,p.en)}<small>${p.sub?B2(p.sub,p.subEn)+" — ":""}${B2(p.venue,p.venueEn)}</small><small>${roleTxt(p)}${p.check?' · <span class="ko">정보 확인 필요</span><span class="en">details to confirm</span>':""}</small>` })); };
   const posterItems=()=>shown().filter(p=>p.img).flatMap(pagesOf);
   [wall,idx].forEach(el=>el.addEventListener("click",e=>{ const c=e.target.closest("[data-i]"); if(!c) return; if(!P[c.dataset.i].img) return; const items=posterItems(); const k=items.findIndex(x=>x.i===+c.dataset.i); openLB(items, Math.max(0,k)); }));
   $(".press").addEventListener("click",()=>openLB([{src:"assets/img/photos/full/press-2019.webp",alt:"Press",cap:'<span class="d">2019.07.17</span>음악교육신문 — 퍼커셔니스트 윤완, Southern California Marimba 국제 콩쿠르 Scholastic 부문 우승'}],0));
@@ -239,21 +241,50 @@
     </div></article>`).join("");
   $$("[data-vis]").forEach(c=>WY.cardVis(c,c.dataset.vis));
 
-  /* ---------- upcoming + hero pill ---------- */
-  const ups=P.filter(p=>p._d && !isPast(p)).sort((a,b)=>a._d-b._d);
+  /* ---------- upcoming + hero pill ----------
+     A concert happening today moves into its own large block above the rest,
+     then drops off the list at midnight (Korean time) — also in a tab left open. */
+  const WD=["SUN","MON","TUE","WED","THU","FRI","SAT"];
   const dd=d=>Math.round((d-today)/864e5);
-  let upHTML=ups.map(p=>{ const n=dd(p._d); return `<article class="upc reveal">
-      <div class="upc__d"><small>${p.date.slice(0,4)} · ${["SUN","MON","TUE","WED","THU","FRI","SAT"][p._d.getDay()]}</small>${p.date.slice(5).replace("-",".")}</div>
-      <div class="upc__t">${esc(p.title)}<small>${esc(p.sub)}${p.role&&!p.sub.includes(p.role.split("— ").pop())?" · "+esc(p.role):""}</small></div>
-      <div class="upc__v">${p.time?`<b>${esc(p.time)}</b> · `:""}${esc(p.venue)}<br><span class="cd">${n===0?"TODAY":n>0?"D−"+n:""}</span></div>
-      ${p.img?`<button class="upc__p" data-up="${p._i}"><img src="assets/img/posters/thumb/${p.img}.webp" alt="${esc(p.title)} poster" loading="lazy"><span>${p.pages?'<span class="ko">포스터·프로그램</span><span class="en">Poster &amp; program</span>':'<span class="ko">포스터</span><span class="en">Poster</span>'}</span></button>`:""}</article>`; }).join("");
-  upHTML+=WY.upcomingExtra.map(u=>`<article class="upc reveal">
+  const subOf=p=>[B2(p.sub,p.subEn), p.role&&!(p.sub||"").includes(p.role.split("— ").pop())?esc(p.role):""].filter(Boolean).join(" · ");
+  const posterBtn=(p,big)=>p.img?`<button class="upc__p" data-up="${p._i}"><img src="assets/img/posters/${big?"full":"thumb"}/${p.img}.webp" alt="${esc(p.title)} poster" ${big?"":'loading="lazy"'}><span>${p.pages?'<span class="ko">포스터·프로그램</span><span class="en">Poster &amp; program</span>':'<span class="ko">포스터</span><span class="en">Poster</span>'}</span></button>`:"";
+  const where=p=>`${p.time?`<b>${esc(p.time)}</b> · `:""}${B2(p.venue,p.venueEn)}`;
+  const nowHTML=p=>`<article class="now${p.img?"":" now--txt"}">
+      ${posterBtn(p,true)}
+      <div class="now__b">
+        <p class="now__k"><span class="pulse"></span><b>D-DAY</b><span class="ko">오늘 공연</span><span class="en">Today</span></p>
+        <h3>${B2(p.title,p.en)}</h3>
+        <p class="now__w">${where(p)}</p>
+        <p class="now__s">${p.date.replaceAll("-",".")} ${WD[p._d.getDay()]}${p._e?" – "+p.end.replaceAll("-","."):""}<br>${subOf(p)}</p>
+      </div></article>`;
+  const upHTML=p=>{ const n=dd(p._d); return `<article class="upc reveal">
+      <div class="upc__d"><small>${p.date.slice(0,4)} · ${WD[p._d.getDay()]}</small>${p.date.slice(5).replace("-",".")}</div>
+      <div class="upc__t">${B2(p.title,p.en)}<small>${subOf(p)}</small></div>
+      <div class="upc__v">${where(p)}<br><span class="cd">D−${n}</span></div>
+      ${posterBtn(p)}</article>`; };
+  function renderUp(){
+    const ups=P.filter(p=>p._d && !isPast(p)).sort((a,b)=>a._d-b._d||(a.time||"").localeCompare(b.time||""));
+    const now=ups.filter(isNow), later=ups.filter(p=>!isNow(p)), list=$("#upList");
+    list.classList.toggle("has-now",!!now.length);
+    list.innerHTML=now.map(nowHTML).join("")
+      + (now.length&&later.length?'<p class="upl__h"><span class="ko">이후 공연</span><span class="en">Coming next</span></p>':"")
+      + later.map(upHTML).join("")
+      + WY.upcomingExtra.map(u=>`<article class="upc reveal">
       <div class="upc__d tba"><small>TBA</small>Soon</div>
       <div class="upc__t"><span class="ko">${esc(u.ko)}</span><span class="en">${esc(u.title)}</span><small>${esc(u.note)}</small></div>
-      <div class="upc__v">${esc(u.venue)}</div></article>`).join("");
-  $("#upList").innerHTML=upHTML||`<p class="note"><span class="ko">예정된 공연이 곧 올라옵니다.</span><span class="en">New dates coming soon.</span></p>`;
+      <div class="upc__v">${esc(u.venue)}</div></article>`).join("")
+      || '<p class="note"><span class="ko">예정된 공연이 곧 올라옵니다.</span><span class="en">New dates coming soon.</span></p>';
+    const p=ups[0], hn=$("#heroNext"), t=isNow(p||{});
+    hn.classList.toggle("is-now",!!t);
+    hn.innerHTML=p?`<span class="pulse"></span><span class="mono">${t?`<span class="ko">오늘 공연</span><span class="en">Today</span>${p.time?" "+p.time:""}`:"Next · "+fmt(p)}</span><span class="t">${B2(p.title,p.en)}</span>`:"";
+    $('.tabs [data-tab="upcoming"]').classList.toggle("has-now",!!now.length);
+    if (WY.fixBreaks){ WY.fixBreaks(list); WY.fixBreaks(hn); }
+  }
+  renderUp();
   $("#upList").addEventListener("click",e=>{ const b=e.target.closest("[data-up]"); if(b) openLB(pagesOf(P[b.dataset.up]),0); });
-  if (ups[0]){ const p=ups[0]; $("#heroNext").innerHTML=`<span class="pulse"></span><span class="mono">Next · ${fmt(p)}</span><span class="t">${esc(p.title)}</span>`; }
+  function newDay(){ const k=WY.today(); if (k===dayKey) return; dayKey=k; today=new Date(k+"T00:00:00"); renderUp(); renderPerf(true); observeReveals(); }
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden) newDay(); });
+  addEventListener("pageshow",newDay); setInterval(newDay,60000);
 
   /* ---------- gallery (drag to scroll) ---------- */
   const tr=$("#galTrack");

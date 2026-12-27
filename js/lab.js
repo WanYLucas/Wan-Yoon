@@ -104,7 +104,7 @@
     try{ A.stopSketch(); A.stopFile(); await A.startMic(); }catch(err){ alert("마이크 권한이 필요합니다 / Microphone permission is needed."); }
   });
   $("fileIn") && $("fileIn").addEventListener("change", async e=>{ const f=e.target.files[0]; if(!f) return; A.stopSketch(); A.stopMic(); try{ await A.playFile(f); }catch(err){ console.warn(err); } });
-  $("labEnable") && $("labEnable").addEventListener("click", ()=>A.enable());
+  $("labEnable") && $("labEnable").addEventListener("click", ()=>{ A.enable(); A.greet(); });
   A.on(()=>{
     $("labGate") && $("labGate").classList.toggle("off", A.enabled);
     $("sketchBtn") && $("sketchBtn").classList.toggle("on", A.source==="sketch");
