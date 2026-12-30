@@ -113,7 +113,7 @@ WY.performances = [
   { date:"2022-12-24", title:"Cinema Christmas Symphony — with Pageturner Orchestra", en:"Cinema Christmas Symphony — Pageturner Orchestra", sub:"크리스마스 영화음악 콘서트", venue:"마포아트센터 아트홀맥", venueEn:"Mapo Art Center", cat:"orchestra", img:"IMG_3914", cv:1 },
   { date:"2022-11-19", title:"SNUGO 제8회 정기연주회 — Rachmaninoff", en:"SNUGO 8th Regular Concert — Rachmaninoff", sub:"Rhapsody on a Theme of Paganini · Symphony No. 2", venue:"서울대학교 문화관 대강당", venueEn:"SNU Cultural Center", cat:"orchestra", img:"IMG_3918", cv:1 },
   { date:"2022-11-15", title:"2022 삶과 나눔 콘서트", en:"“Life & Sharing” Charity Concert 2022", sub:"HK와 함께하는 행복나무플러스 · 보호종료아동 장학기금 마련 자선연주회", venue:"롯데콘서트홀", venueEn:"Lotte Concert Hall", cat:"orchestra", img:"IMG_3915", cv:1 },
-  { date:"2022-11-06", title:"한국교사오케스트라 제8회 정기연주회", en:"Korea Teachers Orchestra — 8th Regular Concert", sub:"", venue:"성남아트센터 콘서트홀", venueEn:"Seongnam Arts Center", cat:"orchestra", cv:1 },
+  { date:"2022-11-06", time:"18:00", title:"한국교사오케스트라 제8회 정기연주회", en:"Teachers’ Orchestra of Korea — 8th Regular Concert", sub:"Cine Music Concert", venue:"성남아트센터 콘서트홀", venueEn:"Seongnam Arts Center Concert Hall", cat:"orchestra", img:"teachers-orch-2022", cv:1 },
   { date:"2022-11-02", title:"코랄 TGY & TGY 심포니 오케스트라 10주년 기념 연주회", sub:"M.-A. Charpentier — Te Deum", venue:"영산아트홀", cat:"ensemble", img:"IMG_3906" },
   { date:"2022-10-14", title:"부천필하모닉오케스트라 〈세계의 음악여행 — 미국과 영국〉", en:"Bucheon Philharmonic — “Musical Journey: USA & UK”", sub:"해설음악회 V · 지휘 윤한결 · 해설 유정우 — Mendelssohn · Elgar · Ives · Gershwin", venue:"부천시민회관 대공연장", venueEn:"Bucheon Citizens’ Hall", cat:"orchestra", img:"bucheon-phil-2022-10", cv:1 },
   { date:"2022-09-13", title:"서울대학교 음악대학 가을콘서트", sub:"스승과 제자가 함께 전하는 화합의 메세지", venue:"예술의전당 콘서트홀", cat:"orchestra", img:"IMG_3846", school:1 },
@@ -214,6 +214,7 @@ WY.awards = [
   { year:"", ko:"계원예술고등학교 콩쿠르 1위", en:"1st Prize, Kaywon Arts High School Concours" },
   { year:"", ko:"삼육대학교 콩쿠르 2위", en:"2nd Prize, Sahmyook University Concours" },
   { year:"", ko:"서울대학교 관타악 콩쿠르 3위 (1·2위 없음)", en:"3rd Prize (no 1st or 2nd awarded), SNU Wind & Percussion Concours" },
+  { year:"", ko:"음악교육신문사 콩쿠르 장려상", en:"Honorable Mention, Music Education News Concours" },
   { year:"", ko:"서울대학교 성적 우수 장학생", en:"Academic Excellence Scholarship, Seoul National University" },
   { year:"", ko:"경기도의회 표창 — 지역 예술활동 및 지역 문화발전 공로", en:"Commendation, Gyeonggi Provincial Council — for contributions to regional arts and culture" },
 ];

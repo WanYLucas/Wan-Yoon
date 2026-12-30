@@ -66,7 +66,7 @@ small.inl{display:inline}
   .yr{display:block;position:relative;padding:3px 0 3px 72px}
   .yr>.y{position:absolute;left:0;top:3px}
   .it,.cols li,.yr li{break-inside:avoid}
-  .s h2{break-after:avoid}
+  .s{padding:5px 0}
   .ft{margin-top:6px;break-before:avoid}
 }
 
