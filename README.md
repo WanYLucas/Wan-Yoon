@@ -25,6 +25,14 @@
 - 공연 당일(한국 시간)에는 자동으로 맨 위에 D-DAY로 크게 보이고, 자정이 지나면 목록에서 내려갑니다. 따로 할 일은 없습니다.
 - 한글 공연 이름·장소의 영어 표기는 공연 항목의 `en`·`venueEn`·`subEn`에 적거나 `js/data.js`의 `WY.enText`에 추가합니다.
 
+## 내 도메인 연결 (도메인을 산 다음에)
+순서를 지켜야 사이트가 끊기지 않습니다. `CNAME` 파일을 먼저 넣지 마세요.
+1. GitHub 계정 Settings → Pages에서 도메인을 인증(Verify)합니다.
+2. 저장소 Settings → Pages → Custom domain에 도메인을 적습니다.
+3. 도메인을 산 곳의 DNS에 A 레코드 4개(185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153)와 `www` CNAME → `wanylucas.github.io`를 넣습니다.
+4. 접속이 되면 Enforce HTTPS를 켭니다.
+5. `index.html`의 `og:url`, `og:image` 주소를 새 도메인으로 바꿉니다.
+
 ## CV PDF 다시 만들기
 `cv.html`을 브라우저로 열고 KO/EN을 고른 뒤 **인쇄 → PDF로 저장**(A4, 배경 그래픽 켜기) 하면 됩니다.
 저장한 파일을 `assets/cv/WanYoon_CV_KO.pdf` / `WanYoon_CV_EN.pdf`로 덮어쓰면 PDF 다운로드 버튼에 반영됩니다.

@@ -50,7 +50,7 @@ WY.performances = [
   { date:"2024-12-22", title:"도봉청소년오케스트라 2024 송년음악회 — Concerto", en:"Dobong Youth Orchestra — 2024 Year-End Concert “Concerto”", sub:"with 누원초 푸른꿈 합창단", venue:"꿈의숲 아트센터 콘서트홀", venueEn:"Dream Forest Arts Center Concert Hall", cat:"orchestra", role:"", img:"dobong-yo-2024-12", cv:1 },
   { date:"2024-12-20", title:"STUDIO2021 기획 연주회 — 작품 발표회", sub:"현대 음악 연주 및 제작 실습 연계 프로그램", venue:"서울대학교 미술관 오디토리움", cat:"contemporary", role:"", img:"IMG_3869" },
   { date:"2024-12-12", title:"제13회 평화의 합창제", en:"13th Peace Choral Festival", sub:"한국교회합창단총연합회", venue:"꽃재교회", venueEn:"Kkotjae Church", cat:"ensemble", role:"", img:"IMG_3895", cv:1 },
-  { date:"2024-12-07", title:"OON4 Quartet", en:"OON4 Quartet — Live", sub:"Suwoong Heo · Doyoung Kim · Wooyong Lee · Wan Yoon", venue:"에릭스펍", venueEn:"Eric’s Pub", cat:"jazz", role:"", img:"oon-quartet", cv:1 },
+  { date:"2024-12-07", title:"OON4 Quartet", en:"OON4 Quartet — Live", sub:"Suwoong Heo · Doyoung Kim · Wooyong Lee · Wan Yoon", venue:"에릭스펍", venueEn:"Eric’s Pub", cat:"jazz", role:"Drums", img:"oon-quartet", cv:1 },
   { date:"2024-11-30", title:"SNU Symphony Orchestra — 협주곡의 밤", sub:"지휘 장윤성", venue:"서울대학교 예술관 콘서트홀", cat:"orchestra", role:"", img:"IMG_3868", school:1 },
   { date:"2024-11-15", title:"SNU Wind Ensemble Concert", sub:"Dukas · Gabrieli · Mozart · Mendelssohn · Strauss", venue:"서울대학교 음악대학 49동 콘서트홀", cat:"orchestra", role:"", img:"IMG_3867", school:1 },
   { date:"2024-11-11", time:"19:30", title:"SEM 작곡발표회 〈PRISM〉 — 작곡가 김종민", en:"SEM Composition Recital “PRISM” — Composer Jongmin Kim", sub:"Jongmin Kim — Uncovered, Unclothed, Unveiled", venue:"반포심산아트홀", venueEn:"Banpo Simsan Art Hall, Seoul", cat:"contemporary", role:"Percussion", img:"prism-2024", pages:["prism-2024-p2"], cv:1 },
@@ -228,6 +228,7 @@ WY.cv = {
     { ko:"홍콩 HYPERSONIC FEST 연주 (2023), sideCHAIN & FRIENDS 홍콩 공연 (2025)", en:"Performed at HYPERSONIC FEST, Hong Kong (2023) and sideCHAIN & FRIENDS, Hong Kong (2025)" },
     { ko:"서울대학교 중앙재즈동아리 JIVE Big Band 편곡 및 지휘", en:"Arranger & conductor, SNU JIVE Big Band" },
     { ko:"Yoon Wan Quartet 리더 (비브라폰), 다수 재즈 긱 활동 (비브라폰·드럼)", en:"Leader of the Yoon Wan Quartet (vibraphone); extensive jazz gigs on vibraphone and drums" },
+    { ko:"현대음악·작곡발표 연주 — 작곡가 이철 〈In-Between〉(2026), STUDIO2021 〈Zigzag for Speaking Percussionist〉 독주(2026), SNU Ensemble Academy(2025), SEM 〈PRISM〉(2024)", en:"Contemporary music — Chul Lee “In-Between” (2026), solo in “Zigzag for Speaking Percussionist”, STUDIO2021 (2026), SNU Ensemble Academy (2025), SEM “PRISM” (2024)" },
     { ko:"J’s Wing 앨범 발매 참여", en:"Album release — J’s Wing" },
     { ko:"오케스트라 및 오페라, 윈드앙상블, 현대음악, 작곡발표 등 다수 연주", en:"Numerous orchestra, opera, wind ensemble, contemporary music and composition-premiere performances" },
   ],
@@ -252,8 +253,8 @@ WY.cv = {
     { ko:"Avid Pro Tools Specialist 공인 자격", en:"Avid Pro Tools Specialist (certified)" },
     { ko:"예술인 활동증명 (한국예술인복지재단)", en:"Certified professional artist, Korean Artists Welfare Foundation" },
   ],
-  coursework:{ ko:"음악 프로덕션 & 엔지니어링, 음악 프로덕션, 멀티미디어 음악, 음향학, 전자음악, Max/MSP 관련 과목 이수 · Dolby Atmos 믹싱 이론 학습",
-               en:"Music Production & Engineering, Music Production, Multimedia Music, Acoustics, Electronic Music, Max/MSP · self-study in Dolby Atmos mixing" },
+  coursework:{ ko:"음악 프로덕션 & 엔지니어링, 멀티미디어 음악, 음향학, 전자음악, Max/MSP 관련 과목 이수 · Dolby Atmos 믹싱 이론 학습",
+               en:"Music Production & Engineering, Multimedia Music, Acoustics, Electronic Music, Max/MSP · self-study in Dolby Atmos mixing" },
   skills:"Pro Tools · Ableton Live · Max/MSP · TouchDesigner · Dorico · Dolby Atmos",
 };
 
