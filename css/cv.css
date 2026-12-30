@@ -43,11 +43,10 @@ small.inl{display:inline}
 .yr:first-child{border-top:0}
 .yr>.y{font:400 15px/1.5 var(--serif);color:var(--ink)}
 .yr ul{list-style:none}
-.yr li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;padding:2.5px 0;font-size:12.5px;line-height:1.45;break-inside:avoid}
+.yr li{display:grid;grid-template-columns:72px minmax(0,1.75fr) minmax(0,1fr);gap:8px;padding:2.5px 0;font-size:12.5px;line-height:1.45;break-inside:avoid}
 .yr .d{font:400 10.5px/1.75 var(--mono);color:var(--mute)}
-.yr small{display:inline;margin-left:6px;font-size:11px}
-.yr em{font-style:normal;font:500 9.5px var(--mono);color:var(--sig);margin-left:4px;white-space:nowrap}
-.yr em.up{background:var(--sig);color:#fff;padding:1px 6px;border-radius:99px}
+.yr small.v{display:block;margin:0;font-size:11px;line-height:1.65}
+.yr em.up{font:500 9.5px var(--mono);margin-left:4px;white-space:nowrap;background:var(--sig);color:#fff;padding:1px 6px;border-radius:99px}
 .note{margin-top:10px;font-size:12px;color:var(--mute)}
 #interests{font-size:13px}
 .ft{display:flex;justify-content:space-between;margin-top:26px;font:400 10px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
@@ -62,7 +61,8 @@ small.inl{display:inline}
   .s{padding:12px 0}
   a{text-decoration:none}
   .s{padding:6px 0}
-  .yr li{padding:.2px 0;line-height:1.36}
+  .yr li{grid-template-columns:70px minmax(0,2.05fr) minmax(0,1fr);padding:.2px 0;line-height:1.36}
+  .yr small.v{font-size:10.2px;line-height:1.55}
   .yr{display:block;position:relative;padding:3px 0 3px 72px}
   .yr>.y{position:absolute;left:0;top:3px}
   .it,.cols li,.yr li{break-inside:avoid}
@@ -77,4 +77,4 @@ h1,h2,h3,h4{text-wrap:balance}
 a[href^="mailto:"]{overflow-wrap:anywhere}
 .nw{white-space:nowrap}
 .card__meta .t,.card__meta .v,.upc__t,.proj h3,.cmp h3,.yr li .t,.it>div,.row,.awards li div,#training li div,.hero__lede p,.about__big{text-wrap:balance}
-@media screen and (max-width:480px){.yr em{white-space:normal}}
+@media screen and (max-width:720px){.yr li{grid-template-columns:76px minmax(0,1fr);gap:0 8px;padding:5px 0}.yr .d{white-space:nowrap}.yr small.v{grid-column:2}}

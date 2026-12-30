@@ -52,7 +52,7 @@
   function navTone(){ const solid=WY.view!=="hero" && scrollY>8; nav.classList.toggle("is-solid",solid); nav.classList.toggle("on-paper",solid && WY.view==="about"); }
   { let tick=false; addEventListener("scroll",()=>{ if(!tick){ tick=true; requestAnimationFrame(()=>{ tick=false; navTone(); }); } },{passive:true}); }
 
-  function retitle(){ const a=links.find(x=>x.getAttribute("href")==="#"+WY.view); const t=a&&(a.querySelector("."+L())||a.lastChild).textContent.replace(/\u2060/g,""); document.title=(t?t+" — ":"")+"Wan-Yoon | 윤완"; }
+  function retitle(){ const a=links.find(x=>x.getAttribute("href")==="#"+WY.view); const t=a&&(a.querySelector("."+L())||a.lastChild).textContent.replace(/\u2060/g,""); document.title=(t?t+" — ":"")+"Wan Yoon 윤완"; }
   function show(key, y){
     const [v,tab]=ROUTES[key], sec=$("#"+v);
     $$("main > section").forEach(s=>s.classList.toggle("is-active",s===sec));
@@ -134,7 +134,6 @@
   const yearOf=p=>p.date?p.date.slice(0,4):(p.year||"—");
   const isPast=p=>p._d && (p._e||p._d) < today;
   const isNow=p=>p._d && p._d<=today && !isPast(p);      // on stage today (or running over several days)
-  const roleTxt=p=> p.role ? esc(p.role) : `<span class="ko">역할 업데이트 예정</span><span class="en">Role TBA</span>`;
 
   /* ---------- performances: year × category filters, wall / index ---------- */
   const wall=$("#wall"), idx=$("#index"), more=$("#perfMore"), chips=$("#chips"), yrs=$("#yrs");
@@ -159,16 +158,16 @@
 
   function cardHTML(p){
     const up=p._d && !isPast(p);
-    const flag=up?`<span class="flag${isNow(p)?" flag--now":""}">${isNow(p)?"TODAY":"UPCOMING"}</span>`:p.check?`<span class="flag" style="background:#8b867c">CHECK</span>`:"";
+    const flag=up?`<span class="flag${isNow(p)?" flag--now":""}">${isNow(p)?"TODAY":"UPCOMING"}</span>`:"";
     if (p.img) return `<button class="card" data-i="${p._i}"><div class="card__in">
         <img src="assets/img/posters/thumb/${p.img}.webp" alt="${esc(p.title)} poster" loading="lazy" decoding="async">
         <span class="card__shine"></span>${flag}</div>
         <span class="card__meta"><span class="d">${fmt(p)}</span><span class="t">${B2(p.title,p.en)}</span><span class="v">${B2(p.venue,p.venueEn)}</span></span></button>`;
     return `<div class="card card--txt"><div class="card__in"><div class="txtc${up?" up":""}">${flag}
         <span class="txtc__d">${p.date?p.date.slice(5).replace("-","."):"—"}<small>${yearOf(p)}</small></span><span class="txtc__t">${B2(p.title,p.en)}</span>
-        <span class="txtc__v mono">${B2(p.venue,p.venueEn)}</span>${p.role?`<span class="txtc__r mono">${esc(p.role)}</span>`:""}</div></div></div>`;
+        <span class="txtc__v mono">${B2(p.venue,p.venueEn)}</span></div></div></div>`;
   }
-  const rowHTML=p=>`<button class="row${p.img?"":" row--txt"}" data-i="${p._i}" data-img="${p.img||""}"><span class="d">${fmt(p)}</span><span class="t">${B2(p.title,p.en)}<small>${B2(p.sub,p.subEn)}</small></span><span class="v">${B2(p.venue,p.venueEn)}</span><span class="r ${p.role?"has":""}">${roleTxt(p)}</span></button>`;
+  const rowHTML=p=>`<button class="row${p.img?"":" row--txt"}" data-i="${p._i}" data-img="${p.img||""}"><span class="d">${fmt(p)}</span><span class="t">${B2(p.title,p.en)}<small>${B2(p.sub,p.subEn)}</small></span><span class="v">${B2(p.venue,p.venueEn)}</span></button>`;
 
   function renderPerf(fresh){
     const items=shown(), w=view==="wall", box=w?wall:idx, make=w?cardHTML:rowHTML;
@@ -218,7 +217,7 @@
   addEventListener("keydown",e=>{ if(lb.hidden) return; if(e.key==="Escape") closeLB(); if(e.key==="ArrowLeft") $("#lbPrev").click(); if(e.key==="ArrowRight") $("#lbNext").click(); });
   // a poster plus, when there are any, its program pages
   const pagesOf=p=>{ const all=[p.img,...(p.pages||[])]; return all.map((f,k)=>({ i:k?-1:p._i, src:`assets/img/posters/full/${f}.webp`, alt:p.title+(k?` — program ${k}`:""),
-      cap:`<span class="d">${fmt(p)}${p.time?" "+p.time:""}${all.length>1?` · ${k+1}/${all.length}`:""}</span>${B2(p.title,p.en)}<small>${p.sub?B2(p.sub,p.subEn)+" — ":""}${B2(p.venue,p.venueEn)}</small><small>${roleTxt(p)}${p.check?' · <span class="ko">정보 확인 필요</span><span class="en">details to confirm</span>':""}</small>` })); };
+      cap:`<span class="d">${fmt(p)}${p.time?" "+p.time:""}${all.length>1?` · ${k+1}/${all.length}`:""}</span>${B2(p.title,p.en)}<small>${p.sub?B2(p.sub,p.subEn)+" — ":""}${B2(p.venue,p.venueEn)}</small>` })); };
   const posterItems=()=>shown().filter(p=>p.img).flatMap(pagesOf);
   [wall,idx].forEach(el=>el.addEventListener("click",e=>{ const c=e.target.closest("[data-i]"); if(!c) return; if(!P[c.dataset.i].img) return; const items=posterItems(); const k=items.findIndex(x=>x.i===+c.dataset.i); openLB(items, Math.max(0,k)); }));
   $(".press").addEventListener("click",()=>openLB([{src:"assets/img/photos/full/press-2019.webp",alt:"Press",cap:'<span class="d">2019.07.17</span>음악교육신문 — 퍼커셔니스트 윤완, Southern California Marimba 국제 콩쿠르 Scholastic 부문 우승'}],0));
@@ -246,7 +245,7 @@
      then drops off the list at midnight (Korean time) — also in a tab left open. */
   const WD=["SUN","MON","TUE","WED","THU","FRI","SAT"];
   const dd=d=>Math.round((d-today)/864e5);
-  const subOf=p=>[B2(p.sub,p.subEn), p.role&&!(p.sub||"").includes(p.role.split("— ").pop())?esc(p.role):""].filter(Boolean).join(" · ");
+  const subOf=p=>p.sub?B2(p.sub,p.subEn):"";
   const posterBtn=(p,big)=>p.img?`<button class="upc__p" data-up="${p._i}"><img src="assets/img/posters/${big?"full":"thumb"}/${p.img}.webp" alt="${esc(p.title)} poster" ${big?"":'loading="lazy"'}><span>${p.pages?'<span class="ko">포스터·프로그램</span><span class="en">Poster &amp; program</span>':'<span class="ko">포스터</span><span class="en">Poster</span>'}</span></button>`:"";
   const where=p=>`${p.time?`<b>${esc(p.time)}</b> · `:""}${B2(p.venue,p.venueEn)}`;
   const nowHTML=p=>`<article class="now${p.img?"":" now--txt"}">

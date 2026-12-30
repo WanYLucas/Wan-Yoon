@@ -5,7 +5,7 @@
 ## 내용 수정하기 — `js/data.js` 한 파일만 고치면 됩니다
 | 항목 | 위치 |
 |---|---|
-| 공연 추가/수정 | `WY.performances` — 날짜, 제목, 장소, 분류(`cat`), 역할(`role`), 포스터 파일명(`img`) |
+| 공연 추가/수정 | `WY.performances` — 날짜, 제목, 장소, 분류(`cat`), 포스터 파일명(`img`) |
 | 다가오는 공연 | 오늘 이후 날짜의 공연은 자동으로 Upcoming + 첫 화면 "NEXT"에 표시. 날짜 미정 항목은 `WY.upcomingExtra` |
 | 작곡/편곡 | `WY.compositions` — 음원 경로(`audio`), 길이(`dur`, 초), 유튜브 ID(`youtube`) |
 | 연주 영상·음원 | `WY.recordings` (내 파일), `WY.youtube` (유튜브 영상 ID 11자리) |
@@ -15,7 +15,7 @@
 | 갤러리 | `WY.gallery` — `assets/img/photos/` 안의 파일명 |
 | 연락처 / CV | `WY.contact` — email, instagram, youtube, cv(PDF 경로) |
 
-`role:""`이면 "역할 업데이트 예정"으로, `check:true`이면 "CHECK" 표시가 붙습니다 (정보 확인 필요 항목).
+공연에는 악기·역할을 표시하지 않습니다.
 
 ## 화면 구성 (메뉴 = 한 화면)
 긴 스크롤 대신 메뉴를 누르면 해당 화면만 보입니다. 주소는 `#performances`, `#upcoming`, `#gallery`, `#awards`, `#training`, `#youtube`처럼 화면·탭마다 있어 바로 공유할 수 있습니다. 목록은 `js/main.js`의 `ROUTES`에 있습니다.
