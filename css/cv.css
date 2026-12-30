@@ -61,9 +61,9 @@ small.inl{display:inline}
   .paper{max-width:none;margin:0;padding:0;box-shadow:none;background:#fff}
   .s{padding:12px 0}
   a{text-decoration:none}
-  .s{padding:7px 0}
-  .yr li{padding:.3px 0;line-height:1.38}
-  .yr{padding:4px 0}
+  .s{padding:6px 0}
+  .yr li{padding:.2px 0;line-height:1.36}
+  .yr{padding:3px 0}
   .it,.cols li,.yr li{break-inside:avoid}
   .s h2{break-after:avoid}
   .ft{margin-top:6px;break-before:avoid}
